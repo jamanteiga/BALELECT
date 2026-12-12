@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>BALELECT — Cálculo Eléctrico REBT | Abegondo (220 m²)</title>
+  <link rel="manifest" href="../manifest.json" />
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    [data-theme="gray-light"] {
+      --bg: #e5e7eb;
+      --surface: #f3f4f6;
+      --surface-2: #d1d5db;
+      --border: #9ca3af;
+      --text: #111827;
+      --muted: #374151;
+      --accent: #0369a1;
+      --accent-soft: #bae6fd;
+      --ok: #166534;
+      --ok-soft: #bbf7d0;
+      --warn: #92400e;
+      --warn-soft: #fde68a;
+      --err: #991b1b;
+      --err-soft: #fecaca;
+      --code-bg: #1f2937;
+      --code-text: #f3f4f6;
+    }
+
+    [data-theme="gray-mid"] {
+      --bg: #94a3b8;
+      --surface: #cbd5e1;
+      --surface-2: #b8c4d4;
+      --border: #64748b;
+      --text: #0f172a;
+      --muted: #1e293b;
+      --accent: #075985;
+      --accent-soft: #7dd3fc;
+      --ok: #14532d;
+      --ok-soft: #86efac;
+      --warn: #78350f;
+      --warn-soft: #fcd34d;
+      --err: #7f1d1d;
+      --err-soft: #fca5a5;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+    }
+
+    [data-theme="gray-dark"] {
+      --bg: #1e293b;
+      --surface: #334155;
+      --surface-2: #475569;
+      --border: #64748b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --ok: #4ade80;
+      --ok-soft: #14532d;
+      --warn: #fbbf24;
+      --warn-soft: #78350f;
+      --err: #f87171;
+      --err-soft: #7f1d1d;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #374151;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: #082f49;
+      --ok: #4ade80;
+      --ok-soft: #052e16;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+      --err: #f87171;
+      --err-soft: #450a0a;
+      --code-bg: #030712;
+      --code-text: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label.inline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select, input, button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .kpi .val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .alert.ok { background: var(--ok-soft); color: var(--ok); }
+    .alert.warn { background: var(--warn-soft); color: var(--warn); }
+    .alert.err { background: var(--err-soft); color: var(--err); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      max-height: 420px;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>BALELECT — Cálculo Eléctrico REBT</h1>
+      <p>Abegondo (A Coruña) · 220 m² (Vivienda + Sótano) · Monofásico 230 V · Acometida subterránea · Tramo 10 m</p>
+    </div>
+    <div class="controls">
+      <label class="inline" for="themeSelect">
+        Entorno:
+        <select id="themeSelect" aria-label="Entorno de funcionamiento de color">
+          <option value="light">Claro</option>
+          <option value="system" selected>Sistema</option>
+          <option value="gray-light">Gris claro</option>
+          <option value="gray-mid">Gris medio</option>
+          <option value="gray-dark">Gris oscuro</option>
+          <option value="dark">Oscuro</option>
+        </select>
+      </label>
+      <label class="inline" for="splToggle">
+        <input type="checkbox" id="splToggle" checked />
+        Balanceo SPL (2 VE)
+      </label>
+      <button id="exportJsonBtn" type="button">Exportar JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="cargas" type="button">1. Cargas y Simultaneidad</button>
+      <button class="tab-btn" data-tab="cgmp" type="button">2. Cuadro CGMP y Red Ethernet</button>
+      <button class="tab-btn" data-tab="codigo" type="button">3. Backend Python y PWA</button>
+    </div>
+
+    <section class="kpis" id="kpiGrid"></section>
+    <div id="normAlert" class="alert ok"></div>
+
+    <div id="tab-cargas">
+      <div class="card">
+        <h2>Inventario de receptores y coeficiente de simultaneidad (0.2 · 0.5 · 0.8 · 1)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Act.</th>
+                <th>Estancia / Zona</th>
+                <th>Aparato / Receptor</th>
+                <th>Circuito</th>
+                <th>Ud.</th>
+                <th>Pot. unit. (W)</th>
+                <th>Coef. sim.</th>
+                <th>Pot. instalada (W)</th>
+                <th>Pot. cálculo (W)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="loadsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="add-row">
+          <input id="newRoom" type="text" placeholder="Estancia (ej. Cocina-Salón)" />
+          <input id="newName" type="text" placeholder="Aparato (ej. Horno)" />
+          <input id="newCircuit" type="text" placeholder="Circuito (ej. C3)" value="C2" />
+          <input id="newQty" type="number" min="1" step="1" value="1" />
+          <input id="newPower" type="number" min="50" step="50" value="2000" />
+          <select id="newKs">
+            <option value="0.2">0.2</option>
+            <option value="0.5" selected>0.5</option>
+            <option value="0.8">0.8</option>
+            <option value="1">1</option>
+          </select>
+          <button class="primary" id="addLoadBtn" type="button">+ Añadir</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-cgmp" class="hidden">
+      <div class="card">
+        <h2>Dimensionamiento orientativo de líneas y protecciones (230 V · Tramo 10 m)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Circuito</th>
+                <th>Pot. cálculo (W)</th>
+                <th>Intensidad I (A)</th>
+                <th>PIA sugerido</th>
+                <th>Sección Cu (mm²)</th>
+                <th>ΔV est. (10 m)</th>
+              </tr>
+            </thead>
+            <tbody id="circuitsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Infraestructura de datos — Red Ethernet (Cat 6 / RTR)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estancia</th>
+                <th>Tomas RJ45</th>
+                <th>Metros Cat 6</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="ethBody"></tbody>
+          </table>
+        </div>
+        <div class="add-row">
+          <input id="ethRoom" type="text" placeholder="Estancia (ej. Despacho / Sala Maq.)" />
+          <input id="ethPorts" type="number" min="1" step="1" value="2" />
+          <input id="ethMeters" type="number" min="5" step="1" value="25" />
+          <button class="primary" id="addEthBtn" type="button">+ Añadir punto RJ45</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-codigo" class="hidden">
+      <div class="card">
+        <h2>Backend Python (FastAPI) — Cálculo de potencia y validación monofásica</h2>
+        <pre id="pyCodeView"></pre>
+      </div>
+      <div class="card">
+        <h2>Service Worker (sw.js) para funcionamiento offline en obra</h2>
+        <pre id="swCodeView"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const TENSION = 230;
+    const MIN_ELEVADA_W = 9200;
+    const MAX_MONO_UFD_W = 14490; // 63 A * 230 V
+
+    const defaultLoads = [
+      { id: 1, active: true, room: "Cocina-Salón-Comedor", name: "Placa de inducción", circuit: "C3", qty: 1, power: 7200, ks: 0.5, isEv: false },
+      { id: 2, active: true, room: "Cocina-Salón-Comedor", name: "Horno eléctrico", circuit: "C3", qty: 1, power: 2500, ks: 0.5, isEv: false },
+      { id: 3, active: true, room: "Cocina-Salón-Comedor", name: "Microondas", circuit: "C2", qty: 1, power: 1200, ks: 0.2, isEv: false },
+      { id: 4, active: true, room: "Cocina-Salón-Comedor", name: "Lavavajillas", circuit: "C6", qty: 1, power: 2100, ks: 0.5, isEv: false },
+      { id: 5, active: true, room: "Cocina-Salón-Comedor", name: "Frigorífico combi", circuit: "C2", qty: 1, power: 350, ks: 0.8, isEv: false },
+      { id: 6, active: true, room: "Cocina-Salón-Comedor", name: "Campana extractora", circuit: "C2", qty: 1, power: 250, ks: 0.2, isEv: false },
+      { id: 7, active: true, room: "Cocina-Salón-Comedor", name: "Aire acondicionado / Split", circuit: "C9", qty: 1, power: 2600, ks: 0.8, isEv: false },
+      { id: 8, active: true, room: "Lavandería / Plancha", name: "Lavadora", circuit: "C5", qty: 1, power: 2200, ks: 0.5, isEv: false },
+      { id: 9, active: true, room: "Lavandería / Plancha", name: "Plancha / Centro planchado", circuit: "C2", qty: 1, power: 2400, ks: 0.5, isEv: false },
+      { id: 10, active: true, room: "Sala de maquinaria (10 m)", name: "Bomba de calor (Calefacción + ACS)", circuit: "C9", qty: 1, power: 4500, ks: 0.8, isEv: false },
+      { id: 11, active: true, room: "Sala de maquinaria (10 m)", name: "Cargador vehículo eléctrico 1", circuit: "VE1", qty: 1, power: 7400, ks: 1, isEv: true },
+      { id: 12, active: true, room: "Sala de maquinaria (10 m)", name: "Cargador vehículo eléctrico 2", circuit: "VE2", qty: 1, power: 7400, ks: 1, isEv: true },
+      { id: 13, active: true, room: "Vivienda / Domótica", name: "Sistema de domótica", circuit: "C11", qty: 1, power: 300, ks: 1, isEv: false },
+      { id: 14, active: true, room: "Exterior / Acceso", name: "Portón exterior automatizado", circuit: "C10", qty: 1, power: 600, ks: 0.2, isEv: false },
+      { id: 15, active: true, room: "4 Dormitorios, 2 Baños y Pasillos", name: "Iluminación y tomas uso general", circuit: "C1/C2", qty: 1, power: 3450, ks: 0.5, isEv: false }
+    ];
+
+    const defaultEth = [
+      { id: 1, room: "Cocina-Salón-Comedor", ports: 4, meters: 35 },
+      { id: 2, room: "4 Dormitorios", ports: 8, meters: 85 },
+      { id: 3, room: "Sala de maquinaria", ports: 2, meters: 25 },
+      { id: 4, room: "Lavandería / Plancha", ports: 1, meters: 20 }
+    ];
+
+    let state = {
+      theme: localStorage.getItem("balelect_theme") || "system",
+      splEnabled: true,
+      loads: defaultLoads,
+      eth: defaultEth,
+      nextId: 100
+    };
+
+    const sysMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function resolveTheme(mode) {
+      if (mode === "system") {
+        return sysMedia.matches ? "dark" : "light";
+      }
+      return mode;
+    }
+
+    function applyTheme(mode) {
+      state.theme = mode;
+      localStorage.setItem("balelect_theme", mode);
+      document.documentElement.setAttribute("data-theme", resolveTheme(mode));
+      document.getElementById("themeSelect").value = mode;
+    }
+
+    sysMedia.addEventListener("change", () => {
+      if (state.theme === "system") {
+        document.documentElement.setAttribute("data-theme", resolveTheme("system"));
+      }
+    });
+
+    function computeTotals() {
+      let installedW = 0;
+      let nonEvCalcW = 0;
+      const evItems = [];
+
+      for (const item of state.loads) {
+        if (!item.active) continue;
+        const unitW = Number(item.power) || 0;
+        const qty = Math.max(1, Number(item.qty) || 1);
+        const ks = Number(item.ks) || 0;
+        const inst = unitW * qty;
+        const calc = inst * ks;
+        installedW += inst;
+        if (item.isEv) {
+          evItems.push({ ...item, inst, calc });
+        } else {
+          nonEvCalcW += calc;
+        }
+      }
+
+      // Con SPL activo y 2 VE activos, limitamos el pico conjunto VE para no disparar la acometida
+      let evCalcW = evItems.reduce((acc, e) => acc + e.calc, 0);
+      let splApplied = false;
+      if (state.splEnabled && evItems.length >= 2) {
+        const capEv = Math.max(3680, MAX_MONO_UFD_W - nonEvCalcW - 1000);
+        if (evCalcW > capEv) {
+          evCalcW = capEv;
+          splApplied = true;
+        }
+      }
+
+      const totalCalcW = nonEvCalcW + evCalcW;
+      const recommendedW = Math.max(MIN_ELEVADA_W, totalCalcW);
+      const currentA = recommendedW / TENSION;
+      const overMonoLimit = recommendedW > MAX_MONO_UFD_W;
+
+      return { installedW, totalCalcW, recommendedW, currentA, overMonoLimit, splApplied };
+    }
+
+    function suggestBreakerAndSection(watts) {
+      const i = watts / TENSION;
+      const steps = [10, 16, 20, 25, 32, 40, 50, 63];
+      const pia = steps.find(s => s >= i * 1.15) || 63;
+      let sec = 1.5;
+      if (pia >= 40) sec = 10;
+      else if (pia >= 25) sec = 6;
+      else if (pia >= 20) sec = 4;
+      else if (pia >= 16) sec = 2.5;
+      // Cu: rho ~ 0.01724 ohm*mm2/m; 2*L*I/(56*S*V) para L = 10 m
+      const dvPct = ((2 * 10 * i) / (56 * sec * TENSION)) * 100;
+      return { i, pia, sec, dvPct };
+    }
+
+    function render() {
+      const t = computeTotals();
+      const totalPorts = state.eth.reduce((a, b) => a + (Number(b.ports) || 0), 0);
+      const totalMeters = state.eth.reduce((a, b) => a + (Number(b.meters) || 0), 0);
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Potencia instalada</div>
+          <div class="val">${(t.installedW / 1000).toFixed(2)} kW</div>
+          <div class="sub">${Math.round(t.installedW)} W brutos</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Potencia de cálculo</div>
+          <div class="val">${(t.totalCalcW / 1000).toFixed(2)} kW</div>
+          <div class="sub">Mín. REBT elevada: 9,20 kW</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Previsión / IGA</div>
+          <div class="val">${(t.recommendedW / 1000).toFixed(2)} kW</div>
+          <div class="sub">Intensidad: ${t.currentA.toFixed(1)} A a 230 V</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Red Ethernet Cat 6</div>
+          <div class="val">${totalPorts} RJ45</div>
+          <div class="sub">${totalMeters} m cableado a RTR</div>
+        </div>
+      `;
+
+      const alertEl = document.getElementById("normAlert");
+      if (t.overMonoLimit) {
+        alertEl.className = "alert err";
+        alertEl.textContent = "Atención: La previsión supera los 14,49 kW (63 A) habituales en monofásico 230 V. Activa el Balanceo SPL o valora suministro trifásico con la distribuidora.";
+      } else if (t.splApplied) {
+        alertEl.className = "alert warn";
+        alertEl.textContent = "Balanceo dinámico SPL activo: se modula la carga conjunta de los 2 vehículos eléctricos para mantenerse dentro de los límites monofásicos.";
+      } else {
+        alertEl.className = "alert ok";
+        alertEl.textContent = "Electrificación elevada (220 m², Abegondo) dentro de los márgenes habituales de acometida subterránea monofásica a 230 V.";
+      }
+
+      const tbody = document.getElementById("loadsBody");
+      tbody.innerHTML = state.loads.map(item => {
+        const inst = (Number(item.power) || 0) * (Number(item.qty) || 1);
+        const calc = item.active ? inst * (Number(item.ks) || 0) : 0;
+        return `
+          <tr>
+            <td><input type="checkbox" ${item.active ? "checked" : ""} onchange="toggleLoad(${item.id}, this.checked)" /></td>
+            <td>${item.room}</td>
+            <td>${item.name}</td>
+            <td>${item.circuit}</td>
+            <td><input type="number" min="1" style="width:58px" value="${item.qty}" onchange="updateLoad(${item.id}, 'qty', this.value)" /></td>
+            <td><input type="number" min="0" step="50" style="width:86px" value="${item.power}" onchange="updateLoad(${item.id}, 'power', this.value)" /></td>
+            <td>
+              <select onchange="updateLoad(${item.id}, 'ks', this.value)">
+                ${[0.2, 0.5, 0.8, 1].map(v => `<option value="${v}" ${Number(item.ks) === v ? "selected" : ""}>${v}</option>`).join("")}
+              </select>
+            </td>
+            <td>${Math.round(inst)} W</td>
+            <td><strong>${Math.round(calc)} W</strong></td>
+            <td><button type="button" onclick="deleteLoad(${item.id})">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      const byCircuit = {};
+      for (const item of state.loads) {
+        if (!item.active) continue;
+        const w = (Number(item.power) || 0) * (Number(item.qty) || 1) * (Number(item.ks) || 0);
+        byCircuit[item.circuit] = (byCircuit[item.circuit] || 0) + w;
+      }
+      document.getElementById("circuitsBody").innerHTML = Object.entries(byCircuit).map(([circ, w]) => {
+        const d = suggestBreakerAndSection(w);
+        return `
+          <tr>
+            <td><strong>${circ}</strong></td>
+            <td>${Math.round(w)} W</td>
+            <td>${d.i.toFixed(1)} A</td>
+            <td>${d.pia} A</td>
+            <td>${d.sec} mm² Cu</td>
+            <td>${d.dvPct.toFixed(2)} %</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("ethBody").innerHTML = state.eth.map(e => `
+        <tr>
+          <td>${e.room}</td>
+          <td>${e.ports}</td>
+          <td>${e.meters} m</td>
+          <td><button type="button" onclick="deleteEth(${e.id})">✕</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.toggleLoad = (id, val) => {
+      const row = state.loads.find(x => x.id === id);
+      if (row) { row.active = val; render(); }
+    };
+    window.updateLoad = (id, field, val) => {
+      const row = state.loads.find(x => x.id === id);
+      if (row) {
+        row[field] = field === "ks" ? parseFloat(val) : Number(val);
+        render();
+      }
+    };
+    window.deleteLoad = (id) => {
+      state.loads = state.loads.filter(x => x.id !== id);
+      render();
+    };
+    window.deleteEth = (id) => {
+      state.eth = state.eth.filter(x => x.id !== id);
+      render();
+    };
+
+    document.getElementById("addLoadBtn").addEventListener("click", () => {
+      const room = document.getElementById("newRoom").value.trim() || "Estancia";
+      const name = document.getElementById("newName").value.trim() || "Receptor";
+      const circuit = document.getElementById("newCircuit").value.trim() || "C2";
+      const qty = Math.max(1, Number(document.getElementById("newQty").value) || 1);
+      const power = Math.max(0, Number(document.getElementById("newPower").value) || 0);
+      const ks = parseFloat(document.getElementById("newKs").value);
+      state.loads.push({ id: state.nextId++, active: true, room, name, circuit, qty, power, ks, isEv: false });
+      document.getElementById("newName").value = "";
+      render();
+    });
+
+    document.getElementById("addEthBtn").addEventListener("click", () => {
+      const room = document.getElementById("ethRoom").value.trim() || "Estancia";
+      const ports = Math.max(1, Number(document.getElementById("ethPorts").value) || 1);
+      const meters = Math.max(1, Number(document.getElementById("ethMeters").value) || 10);
+      state.eth.push({ id: state.nextId++, room, ports, meters });
+      document.getElementById("ethRoom").value = "";
+      render();
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+    document.getElementById("splToggle").addEventListener("change", (e) => {
+      state.splEnabled = e.target.checked;
+      render();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["cargas", "cgmp", "codigo"].forEach(id => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+        });
+      });
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        proyecto: "BALELECT — Vivienda Unifamiliar Abegondo (A Coruña)",
+        superficie_m2: 220,
+        tension_v: TENSION,
+        tramo_m: 10,
+        resumen: computeTotals(),
+        cargas: state.loads,
+        ethernet: state.eth
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "balelect_abegondo_220m2.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("pyCodeView").textContent = `from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from typing import List, Literal
+
+app = FastAPI(title="BALELECT API — Cálculo REBT Abegondo")
+
+class LoadItem(BaseModel):
+    room: str
+    name: str
+    qty: int = Field(ge=1)
+    power_w: float = Field(ge=0)
+    ks: Literal[0.2, 0.5, 0.8, 1.0]
+    is_ev: bool = False
+
+class CalcRequest(BaseModel):
+    voltage_v: float = 230.0
+    surface_m2: float = 220.0
+    distance_m: float = 10.0
+    spl_enabled: bool = True
+    loads: List[LoadItem]
+
+@app.post("/api/calcular")
+def calcular(req: CalcRequest):
+    installed_w = sum(x.qty * x.power_w for x in req.loads)
+    non_ev_w = sum(x.qty * x.power_w * x.ks for x in req.loads if not x.is_ev)
+    ev_items = [x for x in req.loads if x.is_ev]
+    ev_w = sum(x.qty * x.power_w * x.ks for x in ev_items)
+    max_mono_w = 14490.0
+    if req.spl_enabled and len(ev_items) >= 2:
+        cap_ev = max(3680.0, max_mono_w - non_ev_w - 1000.0)
+        ev_w = min(ev_w, cap_ev)
+    total_calc_w = non_ev_w + ev_w
+    prev_w = max(9200.0, total_calc_w)
+    intensity_a = prev_w / req.voltage_v
+    return {
+        "installed_w": installed_w,
+        "calculated_w": total_calc_w,
+        "recommended_w": prev_w,
+        "intensity_a": round(intensity_a, 2),
+        "exceeds_63a_monophasic": prev_w > max_mono_w,
+    }
+`;
+
+    document.getElementById("swCodeView").textContent = `const CACHE_NAME = "balelect-rebt-v1";
+const ASSETS = [
+  "./frontend/index.html",
+  "./manifest.json"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+});
+
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(resp => resp || fetch(event.request))
+  );
+});
+`;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../sw.js").catch(() => {});
+    }
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>

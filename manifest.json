@@ -1,0 +1,10 @@
+{
+  "name": "BALELECT — Cálculo Eléctrico REBT",
+  "short_name": "BALELECT",
+  "description": "PWA de cálculo eléctrico REBT para vivienda unifamiliar de 220 m² en Abegondo (A Coruña).",
+  "start_url": "./frontend/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0284c7",
+  "lang": "es"
+}
