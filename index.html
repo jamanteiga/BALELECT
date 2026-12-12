@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>BALELECT — Cálculo Eléctrico REBT | Abegondo (220 m²)</title>
-  <link rel="manifest" href="../manifest.json" />
+  <title>BALELECT — Ingeniería y Cálculo REBT | Abegondo (220 m²)</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root,
     [data-theme="light"] {
@@ -172,6 +172,10 @@
       color: #ffffff;
       border-color: var(--accent);
     }
+    button.danger {
+      color: var(--err);
+      border-color: var(--border);
+    }
 
     main {
       max-width: 1280px;
@@ -277,25 +281,32 @@
       align-items: center;
     }
 
-    pre {
-      background: var(--code-bg);
-      color: var(--code-text);
-      padding: 14px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      max-height: 420px;
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .param-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
     }
 
     .hidden { display: none; }
+
+    @media print {
+      header .controls, .tabs, .add-row, button { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .kpi { border: 1px solid #999 !important; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>BALELECT — Cálculo Eléctrico REBT</h1>
-      <p>Abegondo (A Coruña) · 220 m² (Vivienda + Sótano) · Monofásico 230 V · Acometida subterránea · Tramo 10 m</p>
+      <h1>BALELECT — Ingeniería y Cálculo REBT (100 % Web / PWA)</h1>
+      <p id="headerSubtitle">Abegondo (A Coruña) · 220 m² (Vivienda + Sótano) · Monofásico 230 V · Acometida subterránea · Tramo 10 m</p>
     </div>
     <div class="controls">
       <label class="inline" for="themeSelect">
@@ -313,20 +324,23 @@
         <input type="checkbox" id="splToggle" checked />
         Balanceo SPL (2 VE)
       </label>
+      <button id="resetBtn" class="danger" type="button" title="Restaurar valores de fábrica">Restaurar</button>
       <button id="exportJsonBtn" type="button">Exportar JSON</button>
+      <button id="printBtn" class="primary" type="button">Imprimir / PDF</button>
     </div>
   </header>
 
   <main>
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="cargas" type="button">1. Cargas y Simultaneidad</button>
-      <button class="tab-btn" data-tab="cgmp" type="button">2. Cuadro CGMP y Red Ethernet</button>
-      <button class="tab-btn" data-tab="codigo" type="button">3. Backend Python y PWA</button>
+      <button class="tab-btn" data-tab="cgmp" type="button">2. Cuadro CGMP, Secciones y Ethernet</button>
+      <button class="tab-btn" data-tab="parametros" type="button">3. Parámetros de Instalación</button>
     </div>
 
     <section class="kpis" id="kpiGrid"></section>
     <div id="normAlert" class="alert ok"></div>
 
+    <!-- PESTAÑA 1: CARGAS -->
     <div id="tab-cargas">
       <div class="card">
         <h2>Inventario de receptores y coeficiente de simultaneidad (0.2 · 0.5 · 0.8 · 1)</h2>
@@ -352,8 +366,8 @@
 
         <div class="add-row">
           <input id="newRoom" type="text" placeholder="Estancia (ej. Cocina-Salón)" />
-          <input id="newName" type="text" placeholder="Aparato (ej. Horno)" />
-          <input id="newCircuit" type="text" placeholder="Circuito (ej. C3)" value="C2" />
+          <input id="newName" type="text" placeholder="Aparato (ej. Secadora)" />
+          <input id="newCircuit" type="text" placeholder="Circuito (ej. C4)" value="C2" />
           <input id="newQty" type="number" min="1" step="1" value="1" />
           <input id="newPower" type="number" min="50" step="50" value="2000" />
           <select id="newKs">
@@ -362,24 +376,26 @@
             <option value="0.8">0.8</option>
             <option value="1">1</option>
           </select>
-          <button class="primary" id="addLoadBtn" type="button">+ Añadir</button>
+          <button class="primary" id="addLoadBtn" type="button">+ Añadir receptor</button>
         </div>
       </div>
     </div>
 
+    <!-- PESTAÑA 2: CGMP + ETHERNET -->
     <div id="tab-cgmp" class="hidden">
       <div class="card">
-        <h2>Dimensionamiento orientativo de líneas y protecciones (230 V · Tramo 10 m)</h2>
+        <h2>Derivación Individual (DI) y Cuadro General de Mando y Protección (CGMP)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Circuito</th>
+                <th>Línea / Circuito</th>
                 <th>Pot. cálculo (W)</th>
                 <th>Intensidad I (A)</th>
-                <th>PIA sugerido</th>
+                <th>Protección PIA / IGA</th>
                 <th>Sección Cu (mm²)</th>
-                <th>ΔV est. (10 m)</th>
+                <th>ΔV est. (%)</th>
+                <th>Límite ΔV</th>
               </tr>
             </thead>
             <tbody id="circuitsBody"></tbody>
@@ -388,12 +404,12 @@
       </div>
 
       <div class="card">
-        <h2>Infraestructura de datos — Red Ethernet (Cat 6 / RTR)</h2>
+        <h2>Infraestructura de Datos — Red Ethernet (Cat 6 / RTR)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Estancia</th>
+                <th>Estancia / Punto</th>
                 <th>Tomas RJ45</th>
                 <th>Metros Cat 6</th>
                 <th>Acción</th>
@@ -403,7 +419,7 @@
           </table>
         </div>
         <div class="add-row">
-          <input id="ethRoom" type="text" placeholder="Estancia (ej. Despacho / Sala Maq.)" />
+          <input id="ethRoom" type="text" placeholder="Estancia (ej. Estudio / Sótano)" />
           <input id="ethPorts" type="number" min="1" step="1" value="2" />
           <input id="ethMeters" type="number" min="5" step="1" value="25" />
           <button class="primary" id="addEthBtn" type="button">+ Añadir punto RJ45</button>
@@ -411,24 +427,53 @@
       </div>
     </div>
 
-    <div id="tab-codigo" class="hidden">
+    <!-- PESTAÑA 3: PARÁMETROS -->
+    <div id="tab-parametros" class="hidden">
       <div class="card">
-        <h2>Backend Python (FastAPI) — Cálculo de potencia y validación monofásica</h2>
-        <pre id="pyCodeView"></pre>
-      </div>
-      <div class="card">
-        <h2>Service Worker (sw.js) para funcionamiento offline en obra</h2>
-        <pre id="swCodeView"></pre>
+        <h2>Datos generales de la instalación (guardado automático en navegador)</h2>
+        <div class="param-grid">
+          <div class="param-box">
+            <label for="cfgMunicipio">Emplazamiento / Municipio</label>
+            <input id="cfgMunicipio" type="text" value="Abegondo (A Coruña)" />
+          </div>
+          <div class="param-box">
+            <label for="cfgSuperficie">Superficie total (m²)</label>
+            <input id="cfgSuperficie" type="number" min="30" step="1" value="220" />
+          </div>
+          <div class="param-box">
+            <label for="cfgTension">Tensión nominal monofásica (V)</label>
+            <input id="cfgTension" type="number" min="110" max="400" step="1" value="230" />
+          </div>
+          <div class="param-box">
+            <label for="cfgDistDi">Longitud Derivación Individual CPM → CGMP (m)</label>
+            <input id="cfgDistDi" type="number" min="1" step="1" value="10" />
+          </div>
+          <div class="param-box">
+            <label for="cfgDistInt">Longitud tramo interior CGMP → Sala Máquinas (m)</label>
+            <input id="cfgDistInt" type="number" min="1" step="1" value="10" />
+          </div>
+          <div class="param-box">
+            <label for="cfgMaxMono">Límite monofásico distribuidora UFD (W)</label>
+            <input id="cfgMaxMono" type="number" min="3450" step="10" value="14490" />
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
   <script>
-    const TENSION = 230;
-    const MIN_ELEVADA_W = 9200;
-    const MAX_MONO_UFD_W = 14490; // 63 A * 230 V
+    const STORAGE_KEY = "balelect_app_v2";
 
-    const defaultLoads = [
+    const DEFAULT_CONFIG = {
+      municipio: "Abegondo (A Coruña)",
+      superficie: 220,
+      tension: 230,
+      distDi: 10,
+      distInt: 10,
+      maxMono: 14490
+    };
+
+    const DEFAULT_LOADS = [
       { id: 1, active: true, room: "Cocina-Salón-Comedor", name: "Placa de inducción", circuit: "C3", qty: 1, power: 7200, ks: 0.5, isEv: false },
       { id: 2, active: true, room: "Cocina-Salón-Comedor", name: "Horno eléctrico", circuit: "C3", qty: 1, power: 2500, ks: 0.5, isEv: false },
       { id: 3, active: true, room: "Cocina-Salón-Comedor", name: "Microondas", circuit: "C2", qty: 1, power: 1200, ks: 0.2, isEv: false },
@@ -438,28 +483,54 @@
       { id: 7, active: true, room: "Cocina-Salón-Comedor", name: "Aire acondicionado / Split", circuit: "C9", qty: 1, power: 2600, ks: 0.8, isEv: false },
       { id: 8, active: true, room: "Lavandería / Plancha", name: "Lavadora", circuit: "C5", qty: 1, power: 2200, ks: 0.5, isEv: false },
       { id: 9, active: true, room: "Lavandería / Plancha", name: "Plancha / Centro planchado", circuit: "C2", qty: 1, power: 2400, ks: 0.5, isEv: false },
-      { id: 10, active: true, room: "Sala de maquinaria (10 m)", name: "Bomba de calor (Calefacción + ACS)", circuit: "C9", qty: 1, power: 4500, ks: 0.8, isEv: false },
-      { id: 11, active: true, room: "Sala de maquinaria (10 m)", name: "Cargador vehículo eléctrico 1", circuit: "VE1", qty: 1, power: 7400, ks: 1, isEv: true },
-      { id: 12, active: true, room: "Sala de maquinaria (10 m)", name: "Cargador vehículo eléctrico 2", circuit: "VE2", qty: 1, power: 7400, ks: 1, isEv: true },
+      { id: 10, active: true, room: "Sala de maquinaria", name: "Bomba de calor (Calefacción + ACS)", circuit: "C9", qty: 1, power: 4500, ks: 0.8, isEv: false },
+      { id: 11, active: true, room: "Sala de maquinaria", name: "Cargador vehículo eléctrico 1", circuit: "C13-VE1", qty: 1, power: 7400, ks: 1, isEv: true },
+      { id: 12, active: true, room: "Sala de maquinaria", name: "Cargador vehículo eléctrico 2", circuit: "C13-VE2", qty: 1, power: 7400, ks: 1, isEv: true },
       { id: 13, active: true, room: "Vivienda / Domótica", name: "Sistema de domótica", circuit: "C11", qty: 1, power: 300, ks: 1, isEv: false },
       { id: 14, active: true, room: "Exterior / Acceso", name: "Portón exterior automatizado", circuit: "C10", qty: 1, power: 600, ks: 0.2, isEv: false },
       { id: 15, active: true, room: "4 Dormitorios, 2 Baños y Pasillos", name: "Iluminación y tomas uso general", circuit: "C1/C2", qty: 1, power: 3450, ks: 0.5, isEv: false }
     ];
 
-    const defaultEth = [
+    const DEFAULT_ETH = [
       { id: 1, room: "Cocina-Salón-Comedor", ports: 4, meters: 35 },
       { id: 2, room: "4 Dormitorios", ports: 8, meters: 85 },
-      { id: 3, room: "Sala de maquinaria", ports: 2, meters: 25 },
+      { id: 3, room: "Sala de maquinaria (Aerotermia / VE / Domótica)", ports: 2, meters: 25 },
       { id: 4, room: "Lavandería / Plancha", ports: 1, meters: 20 }
     ];
 
-    let state = {
-      theme: localStorage.getItem("balelect_theme") || "system",
-      splEnabled: true,
-      loads: defaultLoads,
-      eth: defaultEth,
-      nextId: 100
-    };
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme || "system",
+            splEnabled: parsed.splEnabled !== undefined ? parsed.splEnabled : true,
+            config: { ...DEFAULT_CONFIG, ...(parsed.config || {}) },
+            loads: Array.isArray(parsed.loads) ? parsed.loads : structuredClone(DEFAULT_LOADS),
+            eth: Array.isArray(parsed.eth) ? parsed.eth : structuredClone(DEFAULT_ETH),
+            nextId: parsed.nextId || 200
+          };
+        }
+      } catch (e) {}
+      return {
+        theme: localStorage.getItem("balelect_theme") || "system",
+        splEnabled: true,
+        config: structuredClone(DEFAULT_CONFIG),
+        loads: structuredClone(DEFAULT_LOADS),
+        eth: structuredClone(DEFAULT_ETH),
+        nextId: 200
+      };
+    }
+
+    let state = loadSavedState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem("balelect_theme", state.theme);
+      } catch (e) {}
+    }
 
     const sysMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -472,9 +543,9 @@
 
     function applyTheme(mode) {
       state.theme = mode;
-      localStorage.setItem("balelect_theme", mode);
       document.documentElement.setAttribute("data-theme", resolveTheme(mode));
       document.getElementById("themeSelect").value = mode;
+      saveState();
     }
 
     sysMedia.addEventListener("change", () => {
@@ -484,6 +555,10 @@
     });
 
     function computeTotals() {
+      const V = Number(state.config.tension) || 230;
+      const minElevadaW = Number(state.config.superficie) > 160 ? 9200 : 5750;
+      const maxMonoW = Number(state.config.maxMono) || 14490;
+
       let installedW = 0;
       let nonEvCalcW = 0;
       const evItems = [];
@@ -503,11 +578,10 @@
         }
       }
 
-      // Con SPL activo y 2 VE activos, limitamos el pico conjunto VE para no disparar la acometida
       let evCalcW = evItems.reduce((acc, e) => acc + e.calc, 0);
       let splApplied = false;
       if (state.splEnabled && evItems.length >= 2) {
-        const capEv = Math.max(3680, MAX_MONO_UFD_W - nonEvCalcW - 1000);
+        const capEv = Math.max(3680, maxMonoW - nonEvCalcW - 1000);
         if (evCalcW > capEv) {
           evCalcW = capEv;
           splApplied = true;
@@ -515,31 +589,48 @@
       }
 
       const totalCalcW = nonEvCalcW + evCalcW;
-      const recommendedW = Math.max(MIN_ELEVADA_W, totalCalcW);
-      const currentA = recommendedW / TENSION;
-      const overMonoLimit = recommendedW > MAX_MONO_UFD_W;
+      const recommendedW = Math.max(minElevadaW, totalCalcW);
+      const currentA = recommendedW / V;
+      const overMonoLimit = recommendedW > maxMonoW;
 
-      return { installedW, totalCalcW, recommendedW, currentA, overMonoLimit, splApplied };
+      return { installedW, totalCalcW, recommendedW, currentA, overMonoLimit, splApplied, minElevadaW, maxMonoW, V };
     }
 
-    function suggestBreakerAndSection(watts) {
-      const i = watts / TENSION;
-      const steps = [10, 16, 20, 25, 32, 40, 50, 63];
-      const pia = steps.find(s => s >= i * 1.15) || 63;
+    function suggestLine(watts, lengthM, isDi = false) {
+      const V = Number(state.config.tension) || 230;
+      const i = watts / V;
+      const steps = [10, 16, 20, 25, 32, 40, 50, 63, 80];
+      const pia = steps.find(s => s >= i * 1.1) || 80;
       let sec = 1.5;
-      if (pia >= 40) sec = 10;
-      else if (pia >= 25) sec = 6;
-      else if (pia >= 20) sec = 4;
-      else if (pia >= 16) sec = 2.5;
-      // Cu: rho ~ 0.01724 ohm*mm2/m; 2*L*I/(56*S*V) para L = 10 m
-      const dvPct = ((2 * 10 * i) / (56 * sec * TENSION)) * 100;
-      return { i, pia, sec, dvPct };
+      if (isDi) {
+        if (pia >= 63) sec = 16;
+        else if (pia >= 40) sec = 10;
+        else sec = 6;
+      } else {
+        if (pia >= 40) sec = 10;
+        else if (pia >= 25) sec = 6;
+        else if (pia >= 20) sec = 4;
+        else if (pia >= 16) sec = 2.5;
+      }
+      // Cu: conductividad 56 m/(ohm*mm2) a 20 ºC -> deltaV = 2 * L * I / (56 * S)
+      let dvPct = ((2 * lengthM * i) / (56 * sec * V)) * 100;
+      const maxDv = isDi ? 1.0 : 3.0;
+      const stdSecs = [1.5, 2.5, 4, 6, 10, 16, 25, 35];
+      while (dvPct > maxDv && stdSecs.indexOf(sec) < stdSecs.length - 1) {
+        sec = stdSecs[stdSecs.indexOf(sec) + 1];
+        dvPct = ((2 * lengthM * i) / (56 * sec * V)) * 100;
+      }
+      return { i, pia, sec, dvPct, maxDv };
     }
 
     function render() {
+      saveState();
       const t = computeTotals();
       const totalPorts = state.eth.reduce((a, b) => a + (Number(b.ports) || 0), 0);
       const totalMeters = state.eth.reduce((a, b) => a + (Number(b.meters) || 0), 0);
+
+      document.getElementById("headerSubtitle").textContent =
+        `${state.config.municipio} · ${state.config.superficie} m² (Vivienda + Sótano) · Monofásico ${t.V} V · Acometida subterránea · Tramo ${state.config.distInt} m`;
 
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi">
@@ -548,14 +639,14 @@
           <div class="sub">${Math.round(t.installedW)} W brutos</div>
         </div>
         <div class="kpi">
-          <div class="label">Potencia de cálculo</div>
+          <div class="label">Potencia simultánea</div>
           <div class="val">${(t.totalCalcW / 1000).toFixed(2)} kW</div>
-          <div class="sub">Mín. REBT elevada: 9,20 kW</div>
+          <div class="sub">Mín. REBT (${state.config.superficie} m²): ${(t.minElevadaW / 1000).toFixed(2)} kW</div>
         </div>
         <div class="kpi">
           <div class="label">Previsión / IGA</div>
           <div class="val">${(t.recommendedW / 1000).toFixed(2)} kW</div>
-          <div class="sub">Intensidad: ${t.currentA.toFixed(1)} A a 230 V</div>
+          <div class="sub">Intensidad: ${t.currentA.toFixed(1)} A a ${t.V} V</div>
         </div>
         <div class="kpi">
           <div class="label">Red Ethernet Cat 6</div>
@@ -567,17 +658,16 @@
       const alertEl = document.getElementById("normAlert");
       if (t.overMonoLimit) {
         alertEl.className = "alert err";
-        alertEl.textContent = "Atención: La previsión supera los 14,49 kW (63 A) habituales en monofásico 230 V. Activa el Balanceo SPL o valora suministro trifásico con la distribuidora.";
+        alertEl.textContent = `Atención: La previsión (${(t.recommendedW / 1000).toFixed(2)} kW) supera los ${(t.maxMonoW / 1000).toFixed(2)} kW (63 A) habituales en monofásico ${t.V} V. Activa el Balanceo SPL o consulta suministro trifásico.`;
       } else if (t.splApplied) {
         alertEl.className = "alert warn";
-        alertEl.textContent = "Balanceo dinámico SPL activo: se modula la carga conjunta de los 2 vehículos eléctricos para mantenerse dentro de los límites monofásicos.";
+        alertEl.textContent = `Balanceo dinámico SPL activo: se modula la carga conjunta de los 2 vehículos eléctricos para mantener la vivienda por debajo de ${(t.maxMonoW / 1000).toFixed(2)} kW.`;
       } else {
         alertEl.className = "alert ok";
-        alertEl.textContent = "Electrificación elevada (220 m², Abegondo) dentro de los márgenes habituales de acometida subterránea monofásica a 230 V.";
+        alertEl.textContent = `Grado de electrificación elevado (${state.config.superficie} m², ${state.config.municipio}) dentro de los márgenes habituales en monofásico ${t.V} V.`;
       }
 
-      const tbody = document.getElementById("loadsBody");
-      tbody.innerHTML = state.loads.map(item => {
+      document.getElementById("loadsBody").innerHTML = state.loads.map(item => {
         const inst = (Number(item.power) || 0) * (Number(item.qty) || 1);
         const calc = item.active ? inst * (Number(item.ks) || 0) : 0;
         return `
@@ -600,25 +690,42 @@
         `;
       }).join("");
 
+      const di = suggestLine(t.recommendedW, Number(state.config.distDi) || 10, true);
       const byCircuit = {};
       for (const item of state.loads) {
         if (!item.active) continue;
         const w = (Number(item.power) || 0) * (Number(item.qty) || 1) * (Number(item.ks) || 0);
         byCircuit[item.circuit] = (byCircuit[item.circuit] || 0) + w;
       }
-      document.getElementById("circuitsBody").innerHTML = Object.entries(byCircuit).map(([circ, w]) => {
-        const d = suggestBreakerAndSection(w);
+
+      const diRow = `
+        <tr style="background: var(--accent-soft);">
+          <td><strong>DI — Derivación Individual (${state.config.distDi} m)</strong></td>
+          <td><strong>${Math.round(t.recommendedW)} W</strong></td>
+          <td><strong>${di.i.toFixed(1)} A</strong></td>
+          <td><strong>IGA ${di.pia} A</strong></td>
+          <td><strong>${di.sec} mm² Cu (RZ1-K)</strong></td>
+          <td><strong>${di.dvPct.toFixed(2)} %</strong></td>
+          <td>≤ 1,0 %</td>
+        </tr>
+      `;
+
+      const circuitRows = Object.entries(byCircuit).map(([circ, w]) => {
+        const d = suggestLine(w, Number(state.config.distInt) || 10, false);
         return `
           <tr>
             <td><strong>${circ}</strong></td>
             <td>${Math.round(w)} W</td>
             <td>${d.i.toFixed(1)} A</td>
-            <td>${d.pia} A</td>
+            <td>PIA ${d.pia} A</td>
             <td>${d.sec} mm² Cu</td>
             <td>${d.dvPct.toFixed(2)} %</td>
+            <td>≤ 3,0 %</td>
           </tr>
         `;
       }).join("");
+
+      document.getElementById("circuitsBody").innerHTML = diRow + circuitRows;
 
       document.getElementById("ethBody").innerHTML = state.eth.map(e => `
         <tr>
@@ -628,6 +735,14 @@
           <td><button type="button" onclick="deleteEth(${e.id})">✕</button></td>
         </tr>
       `).join("");
+
+      document.getElementById("cfgMunicipio").value = state.config.municipio;
+      document.getElementById("cfgSuperficie").value = state.config.superficie;
+      document.getElementById("cfgTension").value = state.config.tension;
+      document.getElementById("cfgDistDi").value = state.config.distDi;
+      document.getElementById("cfgDistInt").value = state.config.distInt;
+      document.getElementById("cfgMaxMono").value = state.config.maxMono;
+      document.getElementById("splToggle").checked = state.splEnabled;
     }
 
     window.toggleLoad = (id, val) => {
@@ -671,10 +786,33 @@
       render();
     });
 
+    [
+      ["cfgMunicipio", "municipio", false],
+      ["cfgSuperficie", "superficie", true],
+      ["cfgTension", "tension", true],
+      ["cfgDistDi", "distDi", true],
+      ["cfgDistInt", "distInt", true],
+      ["cfgMaxMono", "maxMono", true]
+    ].forEach(([elId, key, isNum]) => {
+      document.getElementById(elId).addEventListener("input", (e) => {
+        state.config[key] = isNum ? (Number(e.target.value) || 0) : e.target.value;
+        render();
+      });
+    });
+
     document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
     document.getElementById("splToggle").addEventListener("change", (e) => {
       state.splEnabled = e.target.checked;
       render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("¿Restaurar todos los receptores y parámetros iniciales de Abegondo (220 m²)?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = loadSavedState();
+        applyTheme(state.theme);
+        render();
+      }
     });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -682,7 +820,7 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["cargas", "cgmp", "codigo"].forEach(id => {
+        ["cargas", "cgmp", "parametros"].forEach(id => {
           document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
         });
       });
@@ -690,10 +828,8 @@
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const payload = {
-        proyecto: "BALELECT — Vivienda Unifamiliar Abegondo (A Coruña)",
-        superficie_m2: 220,
-        tension_v: TENSION,
-        tramo_m: 10,
+        proyecto: "BALELECT — Cálculo Eléctrico REBT",
+        configuracion: state.config,
         resumen: computeTotals(),
         cargas: state.loads,
         ethernet: state.eth
@@ -707,68 +843,10 @@
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("pyCodeView").textContent = `from fastapi import FastAPI
-from pydantic import BaseModel, Field
-from typing import List, Literal
-
-app = FastAPI(title="BALELECT API — Cálculo REBT Abegondo")
-
-class LoadItem(BaseModel):
-    room: str
-    name: str
-    qty: int = Field(ge=1)
-    power_w: float = Field(ge=0)
-    ks: Literal[0.2, 0.5, 0.8, 1.0]
-    is_ev: bool = False
-
-class CalcRequest(BaseModel):
-    voltage_v: float = 230.0
-    surface_m2: float = 220.0
-    distance_m: float = 10.0
-    spl_enabled: bool = True
-    loads: List[LoadItem]
-
-@app.post("/api/calcular")
-def calcular(req: CalcRequest):
-    installed_w = sum(x.qty * x.power_w for x in req.loads)
-    non_ev_w = sum(x.qty * x.power_w * x.ks for x in req.loads if not x.is_ev)
-    ev_items = [x for x in req.loads if x.is_ev]
-    ev_w = sum(x.qty * x.power_w * x.ks for x in ev_items)
-    max_mono_w = 14490.0
-    if req.spl_enabled and len(ev_items) >= 2:
-        cap_ev = max(3680.0, max_mono_w - non_ev_w - 1000.0)
-        ev_w = min(ev_w, cap_ev)
-    total_calc_w = non_ev_w + ev_w
-    prev_w = max(9200.0, total_calc_w)
-    intensity_a = prev_w / req.voltage_v
-    return {
-        "installed_w": installed_w,
-        "calculated_w": total_calc_w,
-        "recommended_w": prev_w,
-        "intensity_a": round(intensity_a, 2),
-        "exceeds_63a_monophasic": prev_w > max_mono_w,
-    }
-`;
-
-    document.getElementById("swCodeView").textContent = `const CACHE_NAME = "balelect-rebt-v1";
-const ASSETS = [
-  "./frontend/index.html",
-  "./manifest.json"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
-});
-
-self.addEventListener("fetch", event => {
-  event.respondWith(
-    caches.match(event.request).then(resp => resp || fetch(event.request))
-  );
-});
-`;
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("../sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
     applyTheme(state.theme);
