@@ -1,21 +1,15 @@
-# BALELECT — Cálculo Eléctrico REBT (100 % Web / PWA)
+# BALELECT — Paquete completo (Electricidad, Domótica, Telecomunicaciones/ICT y Documentación)
 
-Aplicación web progresiva (PWA) autónoma —sin necesidad de servidor backend— para el cálculo eléctrico orientativo de una vivienda unifamiliar de **220 m²** (vivienda + sótano) en **Abegondo (A Coruña)**, suministro monofásico **230 V**, acometida subterránea y tramo de **10 m**.
+Este archivo `.zip` contiene **BALELECT v5** con módulos completos de cálculo eléctrico, **domótica y automatización**, **telecomunicaciones / ICT** y generación de memoria técnica:
 
-## Archivos incluidos en la raíz (listo para GitHub Pages)
+- `index.html`: aplicación web unificada con:
+  - **Gestión de proyectos:** `+ Nuevo proyecto`, `Duplicar proyecto`, `Renombrar`, `Eliminar proyecto`, `Exportar JSON`, `Exportar todos`, `Cargar JSON` y `Restaurar ejemplo`.
+  - **Domótica y automatización:** protocolos/buses (`KNX`, `DALI`, `Zigbee/Thread/Matter`, `Wi-Fi/MQTT`, `Bus propietario`), actuadores (relés, dimmers, persianas, termostatos, sensores, pasarelas), direcciones/grupos de bus y tabla resumen específica.
+  - **Telecomunicaciones e ICT:** gestión de `RTR` / `PAU`, fibra óptica (`FO`), `RTV` coaxial, red `TBA` (`RJ45 Cat 6 / 6A`), videoportero `IP`, `CCTV` y puntos de acceso `Wi-Fi PoE`, con cómputo de tomas y longitud al `RTR`.
+  - **Límites, avisos preventivos/exceso, `SPL` para cargadores VE** y botón **Generar toda la documentación** (`.md`, `.html` e impresión/PDF).
+- `ejemplos/garaje-trifasico.json`: ejemplo de garaje trifásico (`400 V / 230 V`).
+- `ejemplos/edificio-residencial-abegondo.json`: ejemplo de edificio residencial con servicios comunes, garaje trifásico y viviendas.
+- `README.md`: guía y aviso de seguridad y normativa.
 
-* `index.html`: Aplicación completa ejecutable directamente desde navegador o web. Incluye:
-  * Cálculo en tiempo real de potencia instalada, simultánea y previsión de carga.
-  * Desplegable de coeficiente de simultaneidad (`0.2`, `0.5`, `0.8`, `1`) por receptor.
-  * Balanceo dinámico SPL entre los 2 cargadores de vehículo eléctrico y control del límite monofásico UFD (`14,49 kW` / `63 A`).
-  * Dimensionamiento orientativo de Derivación Individual (`10 m`, caída $\le 1\%$) y circuitos `C1..C13`.
-  * Inventario de red Ethernet **Cat 6 / RJ45** hasta el RTR.
-  * **6 entornos de color** (`Claro`, `Sistema`, `Gris claro`, `Gris medio`, `Gris oscuro` y `Oscuro`) y guardado automático en `localStorage`.
-* `manifest.json` y `sw.js`: Soporte PWA e instalación offline.
-* `subir_balelect.bat`: Script automático para Windows que inicializa Git, crea el repositorio `BALELECT`, sube todos los archivos y activa GitHub Pages.
-
-## Despliegue en 1 clic (Windows)
-
-1. Descomprime todos los archivos en una carpeta (por ejemplo `C:\BALELECT`).
-2. Haz doble clic en **`subir_balelect.bat`**.
-3. Abre `https://<tu-usuario>.github.io/BALELECT/`.
+## Aviso de seguridad y normativa
+Corta y bloquea la alimentación general antes de intervenir en cuadros, derivaciones, centralizaciones, puesta a tierra, tomas o maquinaria, verifica ausencia de tensión con instrumento homologado y contrasta siempre potencias, simultaneidad, equilibrado de fases (L1/L2/L3), calibres, diferenciales de 30 mA, selectividad, secciones, caídas de tensión, balanceo SPL, recarga de vehículo eléctrico, seguridad de máquinas/aperos, separación de Ethernet Cat 6 y pruebas en obra con el REBT, ICT, las normas de UFD y las fichas técnicas de cada equipo.

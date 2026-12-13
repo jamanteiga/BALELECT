@@ -1,0 +1,536 @@
+{
+  "id": "edf-residencial-abegondo-01",
+  "tipo": "edificio",
+  "nombre": "Edificio Residencial Abegondo — Bloque 01",
+  "meta": {
+    "emplazamiento": "Abegondo (A Coruña)",
+    "sistemaAlimentacion": "trifasico",
+    "tensionCompuestaV": 400,
+    "tensionSimpleV": 230,
+    "acometida": "subterranea",
+    "tramoReferenciaM": 10,
+    "simultaneidadEdificio": {
+      "modoCalculo": "personalizado",
+      "ksViviendas": 0.7,
+      "ksServiciosComunes": 0.6,
+      "limiteCabeceraW": null
+    },
+    "limitesCarga": {
+      "limitePotenciaKw": 43.65,
+      "calibreAmperios": 63,
+      "criterioFase": "fase_230v",
+      "umbralPreventivoPct": 80
+    }
+  },
+  "hijos": [
+    {
+      "id": "srv-comunes-01",
+      "tipo": "servicios_comunes",
+      "nombre": "Servicios y zonas comunes del edificio",
+      "meta": {
+        "sistemaAlimentacion": "trifasico"
+      },
+      "hijos": [
+        {
+          "id": "planta-comunes-portal",
+          "tipo": "planta",
+          "nombre": "Portal, escalera y cuartos técnicos",
+          "meta": {
+            "cota": "0.00 m"
+          },
+          "hijos": [
+            {
+              "id": "est-portal-rtr",
+              "tipo": "estancia",
+              "nombre": "Portal y armario RTR común",
+              "meta": {
+                "plantilla": "cuarto_tecnico"
+              },
+              "hijos": [
+                {
+                  "id": "rec-luz-portal",
+                  "tipo": "receptor",
+                  "nombre": "Alumbrado portal y escalera",
+                  "meta": {
+                    "categoria": "iluminacion",
+                    "ubicacion": "techo",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L1"
+                    ],
+                    "potenciaW": 180,
+                    "cantidad": 4,
+                    "ks": 0.5,
+                    "cosPhi": 0.95,
+                    "domotizado": true,
+                    "domoticaTipo": "rele",
+                    "activo": true,
+                    "circuito": "Comunes / Alumbrado"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-ap-wifi-comun",
+                  "tipo": "receptor",
+                  "nombre": "Punto de acceso Wi-Fi PoE — Zonas comunes",
+                  "meta": {
+                    "categoria": "datos_red",
+                    "subtipoEquipo": "ap_cableado",
+                    "ubicacion": "techo",
+                    "conexion": "poe_o_enchufe",
+                    "modoAlimentacion": "poe",
+                    "alimentacionLocal230V": false,
+                    "enlaceEthernetRtr": true,
+                    "categoriaCable": "Cat 6",
+                    "metrosRtr": 10,
+                    "canalizacionSeparada": true,
+                    "potenciaW": 15,
+                    "cantidad": 1,
+                    "ks": 1.0,
+                    "cosPhi": 0.95,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "RTR Común / Red"
+                  },
+                  "hijos": []
+                }
+              ]
+            },
+            {
+              "id": "est-cuarto-maquinas-comun",
+              "tipo": "estancia",
+              "nombre": "Cuarto de maquinaria y ascensor",
+              "meta": {
+                "plantilla": "cuarto_tecnico"
+              },
+              "hijos": [
+                {
+                  "id": "rec-ascensor-01",
+                  "tipo": "receptor",
+                  "nombre": "Ascensor comunitario trifásico",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "suelo",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "trifasico",
+                    "fases": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ],
+                    "potenciaW": 5500,
+                    "cantidad": 1,
+                    "ks": 0.4,
+                    "cosPhi": 0.85,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Comunes / Ascensor"
+                  },
+                  "hijos": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "planta-garaje-trifasico",
+          "tipo": "planta",
+          "nombre": "Planta Sótano / Garaje Trifásico",
+          "meta": {
+            "cota": "-2.80 m"
+          },
+          "hijos": [
+            {
+              "id": "est-garaje-trifasico-01",
+              "tipo": "estancia",
+              "nombre": "Garaje trifásico (3 coches, agrícola y compresor)",
+              "meta": {
+                "plantilla": "garaje_trifasico",
+                "sistemaAlimentacion": "trifasico",
+                "tensionCompuestaV": 400,
+                "tensionSimpleV": 230,
+                "tramoReferenciaM": 10
+              },
+              "hijos": [
+                {
+                  "id": "rec-coche-01-ve-spl",
+                  "tipo": "receptor",
+                  "nombre": "Coche 01 — Cargador VE (SPL)",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "pared",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "trifasico",
+                    "fases": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ],
+                    "potenciaW": 7400,
+                    "cantidad": 1,
+                    "ks": 0.7,
+                    "cosPhi": 0.99,
+                    "spl": true,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Fuerza Garaje / -U01 VE"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-coche-02-ve-spl",
+                  "tipo": "receptor",
+                  "nombre": "Coche 02 — Cargador VE (SPL)",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "pared",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "trifasico",
+                    "fases": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ],
+                    "potenciaW": 7400,
+                    "cantidad": 1,
+                    "ks": 0.5,
+                    "cosPhi": 0.99,
+                    "spl": true,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Fuerza Garaje / -U02 VE"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-coche-03-aux",
+                  "tipo": "receptor",
+                  "nombre": "Coche 03 — Plaza y toma auxiliar/mantenimiento",
+                  "meta": {
+                    "categoria": "enchufe_general",
+                    "ubicacion": "pared",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L2"
+                    ],
+                    "potenciaW": 500,
+                    "cantidad": 1,
+                    "ks": 0.2,
+                    "cosPhi": 0.95,
+                    "spl": false,
+                    "domotizado": true,
+                    "domoticaTipo": "toma_inteligente",
+                    "activo": true,
+                    "circuito": "Tomas Garaje / L2"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-vehiculo-agricola-base",
+                  "tipo": "receptor",
+                  "nombre": "Vehículo agrícola — Toma mantenimiento/caldeo",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "suelo",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L3"
+                    ],
+                    "potenciaW": 1500,
+                    "cantidad": 1,
+                    "ks": 0.3,
+                    "cosPhi": 0.9,
+                    "spl": false,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Fuerza Agrícola / L3"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-apero-agricola-01",
+                  "tipo": "receptor",
+                  "nombre": "Apero agrícola motorizado trifásico",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "suelo",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "trifasico",
+                    "fases": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ],
+                    "potenciaW": 4500,
+                    "cantidad": 1,
+                    "ks": 0.4,
+                    "cosPhi": 0.85,
+                    "spl": false,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Fuerza Trifásica / Aperos"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-compresor-aire-01",
+                  "tipo": "receptor",
+                  "nombre": "Compresor de aire trifásico",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "suelo",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "trifasico",
+                    "fases": [
+                      "L1",
+                      "L2",
+                      "L3"
+                    ],
+                    "potenciaW": 3000,
+                    "cantidad": 1,
+                    "ks": 0.4,
+                    "cosPhi": 0.82,
+                    "spl": false,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "Fuerza Trifásica / Compresor"
+                  },
+                  "hijos": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viv-01-baja",
+      "tipo": "vivienda",
+      "nombre": "Vivienda 01 — Planta Baja",
+      "meta": {
+        "superficieM2": 120,
+        "sistemaAlimentacion": "trifasico",
+        "tensionSimpleV": 230
+      },
+      "hijos": [
+        {
+          "id": "planta-viv01-baja",
+          "tipo": "planta",
+          "nombre": "Planta Baja",
+          "meta": {
+            "cota": "0.00 m"
+          },
+          "hijos": [
+            {
+              "id": "est-viv01-cocina-salon",
+              "tipo": "estancia",
+              "nombre": "Cocina-salon",
+              "meta": {
+                "plantilla": "estancia_general"
+              },
+              "hijos": [
+                {
+                  "id": "rec-viv01-induccion",
+                  "tipo": "receptor",
+                  "nombre": "Placa de inducción",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "encimera",
+                    "conexion": "conexion_fija_bornero",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L1"
+                    ],
+                    "potenciaW": 7400,
+                    "cantidad": 1,
+                    "ks": 0.8,
+                    "cosPhi": 0.98,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "C3 / Inducción"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-viv01-frigorifico",
+                  "tipo": "receptor",
+                  "nombre": "Toma enchufe frigorífico",
+                  "meta": {
+                    "categoria": "enchufe_general",
+                    "ubicacion": "suelo",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L2"
+                    ],
+                    "potenciaW": 350,
+                    "cantidad": 1,
+                    "ks": 0.9,
+                    "cosPhi": 0.9,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "C4 / Frigorífico"
+                  },
+                  "hijos": []
+                }
+              ]
+            },
+            {
+              "id": "est-viv01-hab01",
+              "tipo": "estancia",
+              "nombre": "Habitacion 01",
+              "meta": {
+                "plantilla": "habitacion"
+              },
+              "hijos": [
+                {
+                  "id": "rec-viv01-hab01-cama-usb",
+                  "tipo": "receptor",
+                  "nombre": "Enchufe nivel cama + USB-C junto interruptor",
+                  "meta": {
+                    "categoria": "enchufe_general",
+                    "ubicacion": "nivel_cama",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L3"
+                    ],
+                    "usbModo": "USB-C",
+                    "usbPuertos": [
+                      "USB-C"
+                    ],
+                    "usbPotenciaW": 30,
+                    "potenciaW": 250,
+                    "cantidad": 2,
+                    "ks": 0.2,
+                    "cosPhi": 0.95,
+                    "domotizado": true,
+                    "domoticaTipo": "modulo_empotrado",
+                    "activo": true,
+                    "circuito": "C2 / Dormitorios"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "eth-viv01-hab01",
+                  "tipo": "ethernet",
+                  "nombre": "Toma RJ45 Cat 6 - Habitacion 01",
+                  "meta": {
+                    "tomas": 1,
+                    "categoriaCable": "Cat 6",
+                    "ubicacion": "pared",
+                    "metrosRtr": 12,
+                    "canalizacionSeparada": true
+                  },
+                  "hijos": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viv-02-p01",
+      "tipo": "vivienda",
+      "nombre": "Vivienda 02 — Planta 01",
+      "meta": {
+        "superficieM2": 115,
+        "sistemaAlimentacion": "trifasico",
+        "tensionSimpleV": 230
+      },
+      "hijos": [
+        {
+          "id": "planta-viv02-p01",
+          "tipo": "planta",
+          "nombre": "Planta 01",
+          "meta": {
+            "cota": "+3.10 m"
+          },
+          "hijos": [
+            {
+              "id": "est-viv02-lavanderia",
+              "tipo": "estancia",
+              "nombre": "Lavanderia",
+              "meta": {
+                "plantilla": "estancia_general"
+              },
+              "hijos": [
+                {
+                  "id": "rec-viv02-lavadora",
+                  "tipo": "receptor",
+                  "nombre": "Lavadora",
+                  "meta": {
+                    "categoria": "toma_dedicada_fuerza",
+                    "ubicacion": "suelo",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L1"
+                    ],
+                    "potenciaW": 2200,
+                    "cantidad": 1,
+                    "ks": 0.5,
+                    "cosPhi": 0.92,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "C5 / Lavadora"
+                  },
+                  "hijos": []
+                },
+                {
+                  "id": "rec-viv02-plancha",
+                  "tipo": "receptor",
+                  "nombre": "Toma enchufe plancha en lavandería",
+                  "meta": {
+                    "categoria": "enchufe_general",
+                    "ubicacion": "pared",
+                    "conexion": "enchufe",
+                    "sistemaAlimentacion": "monofasico",
+                    "fases": [
+                      "L2"
+                    ],
+                    "potenciaW": 2200,
+                    "cantidad": 1,
+                    "ks": 0.4,
+                    "cosPhi": 0.99,
+                    "domotizado": false,
+                    "activo": true,
+                    "circuito": "C2 / Plancha"
+                  },
+                  "hijos": []
+                }
+              ]
+            },
+            {
+              "id": "est-viv02-hab01",
+              "tipo": "estancia",
+              "nombre": "Habitacion 01",
+              "meta": {
+                "plantilla": "habitacion"
+              },
+              "hijos": [
+                {
+                  "id": "eth-viv02-hab01",
+                  "tipo": "ethernet",
+                  "nombre": "Toma RJ45 Cat 6 - Habitacion 01",
+                  "meta": {
+                    "tomas": 1,
+                    "categoriaCable": "Cat 6",
+                    "ubicacion": "pared",
+                    "metrosRtr": 18,
+                    "canalizacionSeparada": true
+                  },
+                  "hijos": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

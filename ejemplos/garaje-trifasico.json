@@ -1,0 +1,161 @@
+{
+  "id": "est-garaje-trifasico-01",
+  "tipo": "estancia",
+  "nombre": "Garaje trifásico (3 coches, agrícola y compresor)",
+  "meta": {
+    "plantilla": "garaje_trifasico",
+    "sistemaAlimentacion": "trifasico",
+    "tensionCompuestaV": 400,
+    "tensionSimpleV": 230,
+    "tramoReferenciaM": 10
+  },
+  "hijos": [
+    {
+      "id": "rec-coche-01-ve-spl",
+      "tipo": "receptor",
+      "nombre": "Coche 01 — Cargador VE (SPL)",
+      "meta": {
+        "categoria": "toma_dedicada_fuerza",
+        "ubicacion": "pared",
+        "conexion": "conexion_fija_bornero",
+        "sistemaAlimentacion": "trifasico",
+        "fases": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "potenciaW": 7400,
+        "cantidad": 1,
+        "ks": 0.7,
+        "cosPhi": 0.99,
+        "spl": true,
+        "domotizado": false,
+        "activo": true,
+        "circuito": "Fuerza Garaje / -U01 VE"
+      },
+      "hijos": []
+    },
+    {
+      "id": "rec-coche-02-ve-spl",
+      "tipo": "receptor",
+      "nombre": "Coche 02 — Cargador VE (SPL)",
+      "meta": {
+        "categoria": "toma_dedicada_fuerza",
+        "ubicacion": "pared",
+        "conexion": "conexion_fija_bornero",
+        "sistemaAlimentacion": "trifasico",
+        "fases": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "potenciaW": 7400,
+        "cantidad": 1,
+        "ks": 0.5,
+        "cosPhi": 0.99,
+        "spl": true,
+        "domotizado": false,
+        "activo": true,
+        "circuito": "Fuerza Garaje / -U02 VE"
+      },
+      "hijos": []
+    },
+    {
+      "id": "rec-coche-03-aux",
+      "tipo": "receptor",
+      "nombre": "Coche 03 — Plaza y toma auxiliar/mantenimiento",
+      "meta": {
+        "categoria": "enchufe_general",
+        "ubicacion": "pared",
+        "conexion": "enchufe",
+        "sistemaAlimentacion": "monofasico",
+        "fases": [
+          "L2"
+        ],
+        "potenciaW": 500,
+        "cantidad": 1,
+        "ks": 0.2,
+        "cosPhi": 0.95,
+        "spl": false,
+        "domotizado": true,
+        "domoticaTipo": "toma_inteligente",
+        "activo": true,
+        "circuito": "Tomas Garaje / L2"
+      },
+      "hijos": []
+    },
+    {
+      "id": "rec-vehiculo-agricola-base",
+      "tipo": "receptor",
+      "nombre": "Vehículo agrícola — Toma mantenimiento/caldeo",
+      "meta": {
+        "categoria": "toma_dedicada_fuerza",
+        "ubicacion": "suelo",
+        "conexion": "enchufe",
+        "sistemaAlimentacion": "monofasico",
+        "fases": [
+          "L3"
+        ],
+        "potenciaW": 1500,
+        "cantidad": 1,
+        "ks": 0.3,
+        "cosPhi": 0.9,
+        "spl": false,
+        "domotizado": false,
+        "activo": true,
+        "circuito": "Fuerza Agrícola / L3"
+      },
+      "hijos": []
+    },
+    {
+      "id": "rec-apero-agricola-01",
+      "tipo": "receptor",
+      "nombre": "Apero agrícola motorizado trifásico",
+      "meta": {
+        "categoria": "toma_dedicada_fuerza",
+        "ubicacion": "suelo",
+        "conexion": "conexion_fija_bornero",
+        "sistemaAlimentacion": "trifasico",
+        "fases": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "potenciaW": 4500,
+        "cantidad": 1,
+        "ks": 0.4,
+        "cosPhi": 0.85,
+        "spl": false,
+        "domotizado": false,
+        "activo": true,
+        "circuito": "Fuerza Trifásica / Aperos"
+      },
+      "hijos": []
+    },
+    {
+      "id": "rec-compresor-aire-01",
+      "tipo": "receptor",
+      "nombre": "Compresor de aire trifásico",
+      "meta": {
+        "categoria": "toma_dedicada_fuerza",
+        "ubicacion": "suelo",
+        "conexion": "conexion_fija_bornero",
+        "sistemaAlimentacion": "trifasico",
+        "fases": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "potenciaW": 3000,
+        "cantidad": 1,
+        "ks": 0.4,
+        "cosPhi": 0.82,
+        "spl": false,
+        "domotizado": false,
+        "activo": true,
+        "circuito": "Fuerza Trifásica / Compresor"
+      },
+      "hijos": []
+    }
+  ]
+}

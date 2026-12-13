@@ -1,7 +1,7 @@
 {
-  "name": "BALELECT — Ingeniería y Cálculo REBT",
+  "name": "BALELECT Suite REBT — Proyecto, Planos A3 y Obra",
   "short_name": "BALELECT",
-  "description": "App PWA de cálculo eléctrico REBT para vivienda unifamiliar de 220 m² en Abegondo (A Coruña).",
+  "description": "Suite PWA de cálculo eléctrico REBT, planos A3 (DXF/PDF), reparto de diferenciales, mediciones y checklist de obra.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",

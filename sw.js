@@ -1,4 +1,4 @@
-const CACHE_NAME = "balelect-pwa-v2";
+const CACHE_NAME = "balelect-suite-v4";
 const ASSETS = [
   "./",
   "./index.html",
