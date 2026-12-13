@@ -3,191 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
-  <title>BALELECT — Gestor Técnico REBT (RD 842/2002)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none';" />
+  <title>BALELECT — Motor Eléctrico REBT / ICT</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
+    :root,
+    :root[data-theme="claro"] {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #d7dee8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #0f4c81;
+      --accent-soft: #e7f0f8;
+      --ok: #065f46;
+      --ok-soft: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #92400e;
+      --warn-soft: #fffbeb;
+      color-scheme: light;
+    }
+
+    :root[data-theme="gris_oscuro"] {
+      --bg: #1c1d21;
+      --card: #26282e;
+      --surface-soft: #202227;
+      --border: #3a3d46;
+      --text: #eceef2;
+      --muted: #a8adb8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      color-scheme: dark;
+    }
+
+    :root[data-theme="oscuro"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface-soft: #0f172a;
+      --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --warn: #facc15;
+      --warn-soft: rgba(250, 204, 21, 0.14);
+      color-scheme: dark;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="sistema"] {
+        --bg: #0b1120;
+        --card: #111827;
+        --surface-soft: #0f172a;
+        --border: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --ok: #34d399;
+        --ok-soft: rgba(52, 211, 153, 0.14);
+        --danger: #fb7185;
+        --danger-soft: rgba(251, 113, 133, 0.16);
+        --warn: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.14);
+        color-scheme: dark;
+      }
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root[data-theme="sistema"] {
+        --bg: #f4f6f9;
+        --card: #ffffff;
+        --surface-soft: #f8fafc;
+        --border: #d7dee8;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --accent: #0f4c81;
+        --accent-soft: #e7f0f8;
+        --ok: #065f46;
+        --ok-soft: #ecfdf5;
+        --danger: #b91c1c;
+        --danger-soft: #fef2f2;
+        --warn: #92400e;
+        --warn-soft: #fffbeb;
+        color-scheme: light;
+      }
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
     }
+
     header {
-      background: var(--panel-2);
+      background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.25rem;
+      padding: 1rem 1.5rem;
     }
+
     .header-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
     }
-    h1 { margin: 0; font-size: 1.3rem; }
-    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
       align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
     }
-    button, select, input {
-      background: var(--panel);
-      color: var(--text);
+
+    .toolbar select,
+    .toolbar button {
       border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
       border-radius: 6px;
-      padding: 0.42rem 0.65rem;
-      font-size: 0.85rem;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
-    button { cursor: pointer; }
-    button:hover { border-color: var(--accent); }
-    .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
-    .btn-clone { background: #15803d; border-color: #15803d; color: #fff; }
-    .btn-doc { background: #6d28d9; border-color: #6d28d9; color: #fff; }
-    .btn-danger { background: #991b1b; border-color: #991b1b; color: #fff; }
+
+    .btn-primary {
+      border-color: #93c5fd !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+
+    .btn-clone {
+      border-color: #a7f3d0 !important;
+      background: var(--ok-soft) !important;
+      color: var(--ok) !important;
+      font-weight: 600;
+    }
+
+    .btn-doc {
+      border-color: #c4b5fd !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      border-color: #fca5a5 !important;
+      background: var(--danger-soft) !important;
+      color: var(--danger) !important;
+    }
+
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.6rem;
-      margin-top: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.8rem;
     }
+
     .kpi {
-      background: var(--panel);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.6rem 0.75rem;
+      padding: 0.6rem 0.8rem;
     }
-    .kpi span { display: block; font-size: 0.75rem; color: var(--muted); }
-    .kpi strong { font-size: 1.05rem; }
-    .fases-bar, .limites-bar {
+
+    .kpi span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .kpi strong { font-size: 1.05rem; color: var(--accent); }
+
+    .fases-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    .fase-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.84rem;
+    }
+
+    .limites-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
       align-items: center;
-      margin-top: 0.7rem;
-      padding: 0.6rem 0.75rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.84rem;
-    }
-    .aviso-box {
+      gap: 0.75rem;
       margin-top: 0.65rem;
-      padding: 0.65rem 0.8rem;
-      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .limites-bar input,
+    .limites-bar select {
+      padding: 0.24rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.82rem;
+      background: var(--card);
+    }
+
+    .alerta-banner {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 7px;
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
       font-size: 0.84rem;
+      font-weight: 600;
     }
-    .aviso-warn { border-color: var(--warn); color: #fde68a; }
-    .aviso-danger { border-color: var(--danger); color: #fecaca; }
-    .aviso-ok { border-color: var(--accent-2); color: #bbf7d0; }
-    .layout {
+
+    .alerta-banner--preventivo {
+      background: var(--warn-soft);
+      border-color: #fcd34d;
+      color: var(--warn);
+    }
+
+    .alerta-banner--ok {
+      background: var(--ok-soft);
+      border-color: #a7f3d0;
+      color: var(--ok);
+    }
+
+    .alerta-banner--info {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+
+    .kpi--exceso,
+    .fase-card--exceso {
+      background: var(--danger-soft) !important;
+      border-color: #f87171 !important;
+      border-left-color: var(--danger) !important;
+    }
+
+    .kpi--exceso strong,
+    .fase-card--exceso {
+      color: var(--danger) !important;
+    }
+
+    .kpi--preventivo,
+    .fase-card--preventivo {
+      background: var(--warn-soft) !important;
+      border-color: #fbbf24 !important;
+      border-left-color: var(--warn) !important;
+    }
+
+    .kpi--preventivo strong,
+    .fase-card--preventivo {
+      color: var(--warn) !important;
+    }
+
+    main.layout {
       display: grid;
-      grid-template-columns: minmax(340px, 1.35fr) minmax(300px, 1fr);
+      grid-template-columns: 1.55fr 1fr;
       gap: 1rem;
-      padding: 1rem 1.25rem;
+      padding: 1rem 1.5rem;
+      align-items: start;
     }
+
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
+      main.layout { grid-template-columns: 1fr; }
     }
+
     .panel {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.9rem;
+      padding: 1rem;
     }
+
     .panel-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
       margin-bottom: 0.75rem;
     }
-    .panel-header h2, .tabla-section h2 { margin: 0; font-size: 1rem; }
-    .arbol-nodo {
-      border-left: 2px solid var(--border);
-      margin-left: 0.5rem;
-      padding-left: 0.65rem;
-      margin-top: 0.45rem;
-    }
-    .nodo-cabecera {
+
+    .panel-header h2 { margin: 0; font-size: 1.02rem; }
+
+    .edificio-ks-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.4rem;
-      background: var(--panel-2);
+      gap: 1rem;
+      background: var(--accent-soft);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    ul.tree-root,
+    ul.tree-list {
+      list-style: none;
+      margin: 0.2rem 0 0.2rem 1rem;
+      padding-left: 0.55rem;
+      border-left: 1px dashed var(--border);
+    }
+
+    ul.tree-root { margin-left: 0; padding-left: 0; border-left: none; }
+
+    .node-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .node-row:hover { background: #f9fafb; }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 0.08rem 0.38rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toggle-btn,
+    .node-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 5px;
+      padding: 0.16rem 0.42rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .toggle-spacer { display: inline-block; width: 1.35rem; }
+
+    .node-meta,
+    .sub-meta,
+    .eth-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .node-row select {
+      padding: 0.12rem 0.28rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      background: var(--card);
+    }
+
+    form.editor label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    form.editor input[type="text"],
+    form.editor input[type="number"],
+    form.editor select {
+      width: 100%;
+      margin-top: 0.22rem;
+      padding: 0.35rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.45rem 0.6rem;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
     }
-    .nodo-acciones { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
-    .node-btn { padding: 0.22rem 0.45rem; font-size: 0.76rem; }
-    .editor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.6rem;
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0.65rem 0;
+      padding: 0.55rem 0.7rem;
     }
-    .editor-grid label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
-    .editor-check { flex-direction: row !important; align-items: center; gap: 0.45rem !important; color: var(--text) !important; padding-top: 1.1rem; }
-    .editor-acciones { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
-    .tabla-section { margin: 0 1.25rem 1rem; }
+
+    legend { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+    .tabla-section { margin: 0 1.5rem 1rem; }
     .tabla-wrap { overflow-x: auto; }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; }
-    th { color: var(--muted); background: var(--panel-2); }
-    .doc-modal {
+    th, td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; white-space: nowrap; }
+    th { background: var(--surface-soft); color: var(--accent); font-weight: 700; }
+
+    .doc-modal-backdrop {
       position: fixed;
-      inset: 1.5rem;
-      background: var(--panel-2);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
       z-index: 50;
+    }
+
+    .doc-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .doc-modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: min(960px, 100%);
+      min-height: 220px;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      overflow: hidden;
     }
-    .doc-modal[hidden] { display: none; }
+
     .doc-modal-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1.2rem;
       border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
     }
+
+    .doc-modal-header h3 { margin: 0; font-size: 1rem; color: var(--accent); }
+
     .doc-modal-body {
-      padding: 1rem;
+      padding: 1rem 1.2rem;
       overflow: auto;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
     }
-    .aviso-seguridad {
-      margin: 0 1.25rem 1.5rem;
-      padding: 0.8rem 1rem;
+
+    .doc-preview {
+      margin: 0;
+      padding: 0.9rem;
+      background: #0f172a;
+      color: #e2e8f0;
       border-radius: 8px;
-      border: 1px solid var(--warn);
-      background: rgba(245, 158, 11, 0.08);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      min-height: 140px;
+      max-height: 55vh;
+      overflow: auto;
+    }
+
+    .aviso-seguridad {
+      margin: 0 1.5rem 1.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      color: var(--warn);
+      border-radius: 8px;
+      font-size: 0.83rem;
     }
   </style>
 </head>
@@ -195,213 +495,292 @@
   <header>
     <div class="header-top">
       <div>
-        <h1 id="titulo-proyecto">BALELECT — REBT</h1>
-        <div class="sub" id="subtitulo-proyecto">RD 842/2002 (act. 03/09/2025) · ITC-BT-01 a BT-52 · Normas UNE act. 20/03/2025</div>
+        <h1 id="titulo-proyecto">BALELECT</h1>
+        <small id="subtitulo-proyecto" style="color:var(--muted);"></small>
       </div>
-      <div class="toolbar">
-        <span id="estado-persistencia" class="sub"></span>
-        <select id="select-proyecto" aria-label="Seleccionar proyecto"></select>
-        <button type="button" id="btn-nuevo-proyecto" class="btn-primary">+ Nuevo proyecto</button>
-        <button type="button" id="btn-duplicar-proyecto" class="btn-clone">Duplicar proyecto</button>
-        <button type="button" id="btn-renombrar-proyecto" class="node-btn">Renombrar</button>
-        <button type="button" id="btn-eliminar-proyecto" class="btn-danger">Eliminar proyecto</button>
-        <button type="button" id="btn-generar-documentacion" class="btn-doc">Generar documentación REBT</button>
-        <button type="button" id="btn-exportar-json" class="btn-primary">Exportar JSON</button>
-        <button type="button" id="btn-exportar-todos" class="node-btn">Exportar todos</button>
-        <button type="button" id="btn-cargar-json" class="btn-clone">Cargar JSON</button>
-        <button type="button" id="btn-restaurar-ejemplo" class="btn-danger">Restaurar ejemplo</button>
-        <input type="file" id="input-cargar-json" accept=".json,application/json" hidden />
-      </div>
+      <span id="estado-persistencia" style="font-size:0.78rem;color:var(--ok);"></span>
+    </div>
+
+    <div class="toolbar">
+      <label style="font-size:0.84rem;">
+        Proyecto:
+        <select id="select-proyecto"></select>
+      </label>
+      <button type="button" id="btn-nuevo-proyecto" class="btn-primary">+ Nuevo proyecto</button>
+      <button type="button" id="btn-duplicar-proyecto" class="btn-clone">Duplicar proyecto</button>
+      <button type="button" id="btn-renombrar-proyecto" class="node-btn">Renombrar</button>
+      <button type="button" id="btn-eliminar-proyecto" class="btn-danger">Eliminar proyecto</button>
+      <button type="button" id="btn-generar-documentacion" class="btn-doc">Generar toda la documentación</button>
+      <button type="button" id="btn-exportar-json" class="btn-primary">Exportar JSON</button>
+      <button type="button" id="btn-exportar-todos" class="node-btn">Exportar todos</button>
+      <button type="button" id="btn-cargar-json" class="btn-clone">Cargar JSON</button>
+      <button type="button" id="btn-restaurar-ejemplo" class="btn-danger">Restaurar ejemplo</button>
+      <input type="file" id="input-cargar-json" accept=".json,application/json" hidden />
+      <span id="estado-json" style="font-size:0.8rem;color:var(--muted);"></span>
     </div>
 
     <div class="kpi-grid" id="kpi-resumen"></div>
     <div class="fases-bar" id="fases-resumen"></div>
 
     <div class="limites-bar">
-      <label>Tipología REBT:
-        <select id="cfg-rebt-tipologia">
-          <option value="vivienda_unifamiliar">Vivienda unifamiliar (ITC-BT-04 f / BT-10)</option>
-          <option value="edificio_viviendas">Edificio de viviendas (ITC-BT-04 e / BT-10)</option>
-          <option value="industria">Industria (ITC-BT-04 a / BT-05 a)</option>
-          <option value="local_comercial_oficina">Local comercial / oficina (ITC-BT-04 / BT-10)</option>
-          <option value="publica_concurrencia">Pública concurrencia (ITC-BT-04 i / BT-05 b)</option>
-          <option value="garaje_ve">Garaje / Recarga VE (ITC-BT-04 g,h,n,z / BT-52)</option>
+      <label>
+        Tema visual:
+        <select id="cfg-tema-color" aria-label="Seleccionar tema visual">
+          <option value="sistema">Del sistema</option>
+          <option value="claro">Claro</option>
+          <option value="gris_oscuro">Gris oscuro</option>
+          <option value="oscuro">Oscuro</option>
         </select>
       </label>
-      <label>Superficie (m²):
-        <input type="number" id="cfg-superficie-m2" min="0" step="1" style="width:85px;" />
+      <label>
+        Tipología REBT:
+        <select id="cfg-rebt-tipologia" aria-label="Tipología REBT">
+          <option value="vivienda_unifamiliar">Vivienda unifamiliar (ITC-BT-04 / BT-10)</option>
+          <option value="edificio_viviendas">Edificio viviendas (ITC-BT-04 / BT-10)</option>
+          <option value="industria">Industria (ITC-BT-04 / BT-05)</option>
+          <option value="local_comercial_oficina">Local / oficina (ITC-BT-04 / BT-10)</option>
+          <option value="publica_concurrencia">Pública concurrencia (ITC-BT-04 / BT-05)</option>
+          <option value="garaje_ve">Garaje / VE (ITC-BT-04 / BT-52)</option>
+        </select>
       </label>
-      <label>Nº viviendas:
-        <input type="number" id="cfg-num-viviendas" min="0" step="1" style="width:70px;" />
-      </label>
-      <label>Límite potencia (kW):
+      <label>
+        Límite potencia total (kW):
         <input type="number" id="cfg-limite-kw" min="0" step="0.1" placeholder="Sin límite" style="width:95px;" />
       </label>
-      <label>Calibre IGA (A):
+      <label>
+        Calibre referencia (A):
         <input type="number" id="cfg-calibre-a" min="0" step="1" placeholder="Ej. 25, 40, 63" style="width:95px;" />
       </label>
-      <label>Criterio fase:
+      <label>
+        Criterio por fase:
         <select id="cfg-criterio-fase">
-          <option value="fase_230v">Monofásica 230 V</option>
-          <option value="trifasica_400v">Trifásica 400 V</option>
+          <option value="fase_230v">Calibre por fase (230 V)</option>
+          <option value="total_div_3">Límite total / 3</option>
         </select>
       </label>
-      <label>Umbral aviso (%):
+      <label>
+        Aviso preventivo (%):
         <input type="number" id="cfg-umbral-pct" min="50" max="99" step="5" value="80" style="width:70px;" />
       </label>
       <button type="button" id="btn-limpiar-limites" class="node-btn">Quitar límites</button>
-      <span id="estado-json" class="sub"></span>
     </div>
 
-    <div id="aviso-limites" class="aviso-box" hidden></div>
-    <div id="aviso-spl" class="aviso-box" hidden></div>
-    <div id="aviso-rebt" class="aviso-box" hidden></div>
+    <div id="aviso-limites" class="alerta-banner alerta-banner--ok">
+      Sin límites de potencia o calibre configurados.
+    </div>
+    <div id="aviso-spl" class="alerta-banner alerta-banner--ok" hidden></div>
+    <div id="aviso-rebt" class="alerta-banner" hidden></div>
   </header>
 
   <main class="layout">
     <section class="panel">
       <div class="panel-header">
         <h2>Árbol jerárquico de infraestructura, estancias y cargas</h2>
-        <select id="filtro-categoria" aria-label="Filtrar por categoría">
-          <option value="todos">Todas las categorías</option>
-          <option value="toma_dedicada_fuerza">Toma dedicada / fuerza</option>
-          <option value="enchufe_general">Enchufe general</option>
-          <option value="alumbrado">Alumbrado</option>
-          <option value="domotica_control">Domótica y control</option>
-          <option value="telecomunicaciones_ict">Telecomunicaciones ICT</option>
-          <option value="datos_red">Datos y red</option>
-          <option value="tierra_seguridad">Tierra y seguridad</option>
-        </select>
+        <label style="font-size:0.82rem;">
+          Filtro:
+          <select id="filtro-categoria">
+            <option value="todas">Todas las categorías</option>
+            <option value="toma_dedicada_fuerza">Fuerza / Dedicados</option>
+            <option value="enchufe_general">Enchufes generales / USB</option>
+            <option value="iluminacion">Iluminación</option>
+            <option value="climatizacion_acs">Climatización / ACS / Agua</option>
+            <option value="domotica_control">Domótica / Control / Persiana / Clima</option>
+            <option value="telecomunicaciones_ict">Telecomunicaciones / ICT / TV / Fibra / Portero</option>
+            <option value="datos_red">Red / Wi-Fi / PoE / Switch</option>
+            <option value="tierra_seguridad">Tierra / Seguridad / SPL</option>
+            <option value="ethernet">Tomas RJ45 Cat 6</option>
+          </select>
+        </label>
       </div>
       <div id="arbol-contenedor"></div>
     </section>
 
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Editor de nodo</h2>
-      </div>
-      <div id="editor-vacio" class="sub">Selecciona un nodo del árbol para editar sus parámetros.</div>
-      <form id="form-editar-nodo" class="editor-grid" hidden>
+    <aside class="panel">
+      <h2>Editor de nodo</h2>
+      <p id="editor-vacio" style="color:var(--muted);font-size:0.88rem;">
+        Selecciona <strong>Editar</strong> en cualquier nodo para cambiar potencia <em>Pn</em>, cantidad, <em>Ks</em> (0.1–1.0), <em>cos φ</em>, categoría, fases, circuito, gestión <em>SPL</em>, puertos <em>USB</em>, <em>230 V / PoE</em> o domótica.
+      </p>
+
+      <form id="form-editar-nodo" class="editor" hidden>
         <input type="hidden" id="edit-nodo-id" />
-        <label>Nombre
+
+        <label>
+          Nombre del nodo:
           <input type="text" id="edit-nombre" required />
         </label>
-        <label id="edit-campos-receptor">Categoría
-          <select id="edit-categoria">
-            <option value="toma_dedicada_fuerza">Toma dedicada / fuerza</option>
-            <option value="enchufe_general">Enchufe general</option>
-            <option value="alumbrado">Alumbrado</option>
-            <option value="domotica_control">Domótica y control</option>
-            <option value="telecomunicaciones_ict">Telecomunicaciones ICT</option>
-            <option value="datos_red">Datos y red</option>
-            <option value="tierra_seguridad">Tierra y seguridad</option>
-          </select>
-        </label>
-        <label>Potencia unitaria (W)
-          <input type="number" id="edit-potencia-w" min="0" step="1" />
-        </label>
-        <label>Cantidad
-          <input type="number" id="edit-cantidad" min="1" step="1" />
-        </label>
-        <label>Factor simultaneidad (Ks)
-          <select id="edit-ks"></select>
-        </label>
-        <label>Factor de potencia (cos φ)
-          <input type="number" id="edit-cosphi" min="0.5" max="1" step="0.01" />
-        </label>
-        <label>Sistema / Fase
-          <select id="edit-sistema-fase">
-            <option value="L1">Monofásico L1 (230 V)</option>
-            <option value="L2">Monofásico L2 (230 V)</option>
-            <option value="L3">Monofásico L3 (230 V)</option>
-            <option value="L1/L2/L3">Trifásico L1/L2/L3 (400 V)</option>
-          </select>
-        </label>
-        <label>Circuito REBT
-          <input type="text" id="edit-circuito" />
-        </label>
-        <label class="editor-check">
-          <input type="checkbox" id="edit-activo" /> Receptor activo
-        </label>
-        <label class="editor-check">
-          <input type="checkbox" id="edit-spl" /> Gestionado por SPL (ITC-BT-52)
-        </label>
-        <label class="editor-check">
-          <input type="checkbox" id="edit-domotizado" /> Domotizado / bus
-        </label>
-        <label>Protocolo domótica
-          <select id="edit-domotica-protocolo">
-            <option value="ninguno">Ninguno</option>
-            <option value="KNX">KNX</option>
-            <option value="Zigbee">Zigbee</option>
-            <option value="DALI">DALI</option>
-            <option value="Modbus">Modbus</option>
-            <option value="WiFi_MQTT">Wi-Fi / MQTT</option>
-          </select>
-        </label>
-        <label>Tipo mando/dispositivo
-          <select id="edit-domotica-tipo">
-            <option value="ninguno">Ninguno</option>
-            <option value="actuador">Actuador</option>
-            <option value="sensor">Sensor</option>
-            <option value="toma_inteligente">Toma inteligente</option>
-            <option value="pasarela_central">Pasarela / central</option>
-          </select>
-        </label>
-        <label>Dirección bus / entidad
-          <input type="text" id="edit-domotica-direccion" placeholder="Ej. 1.1.12 o Grupo 0/1/4" />
-        </label>
-        <label>Servicio ICT
-          <select id="edit-telecom-servicio">
-            <option value="ninguno">Ninguno</option>
-            <option value="tba_rj45">TBA / Red datos RJ45</option>
-            <option value="rtv_coaxial">RTV (TDT / SAT)</option>
-            <option value="fibra_optica_fo">Fibra óptica (FO)</option>
-            <option value="videoportero_ip">Videoportero IP</option>
-          </select>
-        </label>
-        <label>Tipo toma ICT
-          <select id="edit-telecom-toma">
-            <option value="ninguno">Ninguno</option>
-            <option value="PAU_RTR">PAU / RTR</option>
-            <option value="BAT_RJ45">BAT RJ45</option>
-            <option value="BAT_RTV">BAT RTV</option>
-            <option value="BAT_FO">BAT FO</option>
-          </select>
-        </label>
-        <label>Nº tomas / bocas ICT
-          <input type="number" id="edit-telecom-cantidad-tomas" min="0" step="1" value="0" />
-        </label>
-        <label>Modo USB
-          <select id="edit-usb-modo">
-            <option value="ninguno">Ninguno</option>
-            <option value="usb_pd">USB-C PD</option>
-            <option value="usb_a">USB-A</option>
-          </select>
-        </label>
-        <label>Potencia USB (W)
-          <input type="number" id="edit-usb-potencia-w" min="0" step="1" />
-        </label>
-        <label>Alimentación equipo
-          <select id="edit-modo-alimentacion">
-            <option value="230v">Red 230 V</option>
-            <option value="400v">Red 400 V</option>
-            <option value="poe">PoE (IEEE 802.3)</option>
-            <option value="mbts">MBTS / Bus</option>
-          </select>
-        </label>
-        <label class="editor-check">
-          <input type="checkbox" id="edit-enlace-ethernet-rtr" /> Enlace Ethernet a RTR
-        </label>
-        <label>Metros canalización RTR
-          <input type="number" id="edit-metros-rtr" min="0" step="1" />
-        </label>
-        <div class="editor-acciones">
+
+        <div id="edit-campos-receptor">
+          <label>
+            Categoría:
+            <select id="edit-categoria">
+              <option value="enchufe_general">enchufe_general</option>
+              <option value="toma_dedicada_fuerza">toma_dedicada_fuerza</option>
+              <option value="iluminacion">iluminacion</option>
+              <option value="climatizacion_acs">climatizacion_acs</option>
+              <option value="domotica_control">domotica_control</option>
+              <option value="telecomunicaciones_ict">telecomunicaciones_ict</option>
+              <option value="datos_red">datos_red</option>
+              <option value="tierra_seguridad">tierra_seguridad</option>
+            </select>
+          </label>
+
+          <label>
+            Potencia nominal Pn (W):
+            <input type="number" id="edit-potencia-w" min="0" step="1" />
+          </label>
+
+          <label>
+            Cantidad:
+            <input type="number" id="edit-cantidad" min="1" step="1" />
+          </label>
+
+          <label>
+            Coeficiente Ks (0.1–1.0, paso 0.1):
+            <select id="edit-ks"></select>
+          </label>
+
+          <label>
+            Factor de potencia cos φ (0.50–1.00):
+            <input type="number" id="edit-cosphi" min="0.5" max="1" step="0.01" />
+          </label>
+
+          <label>
+            Sistema / Fase principal:
+            <select id="edit-sistema-fase">
+              <option value="L1">Monofásico — L1</option>
+              <option value="L2">Monofásico — L2</option>
+              <option value="L3">Monofásico — L3</option>
+              <option value="TRIFASICO">Trifásico (L1+L2+L3)</option>
+            </select>
+          </label>
+
+          <label>
+            Circuito / Asignación:
+            <input type="text" id="edit-circuito" />
+          </label>
+
+          <label>
+            <input type="checkbox" id="edit-activo" />
+            Receptor activo
+          </label>
+
+          <label>
+            <input type="checkbox" id="edit-spl" />
+            Cargador VE con gestión dinámica SPL
+          </label>
+
+          <fieldset>
+            <legend>Domótica y automatización</legend>
+            <label>
+              <input type="checkbox" id="edit-domotizado" />
+              Receptor / actuador domotizado
+            </label>
+            <label>
+              Protocolo / bus domótico:
+              <select id="edit-domotica-protocolo">
+                <option value="ninguno">Sin bus / autónomo</option>
+                <option value="KNX">KNX (TP / IP)</option>
+                <option value="DALI">DALI / DALI-2 (Iluminación)</option>
+                <option value="Zigbee_Thread">Zigbee / Thread / Matter</option>
+                <option value="WiFi_MQTT">Wi-Fi / MQTT / Modbus</option>
+                <option value="Bus_Propietario">Bus propietario / 2 hilos</option>
+              </select>
+            </label>
+            <label>
+              Tipo de mando / actuador:
+              <select id="edit-domotica-tipo">
+                <option value="ninguno">Ninguno / Manual</option>
+                <option value="rele">Relé / Actuador binario</option>
+                <option value="dimmer">Regulador (Dimmer)</option>
+                <option value="persiana_motor">Actuador persiana / estor</option>
+                <option value="termostato_clima">Termostato / pasarela clima</option>
+                <option value="sensor_presencia">Sensor presencia / crepuscular / inundación</option>
+                <option value="modulo_empotrado">Módulo empotrado</option>
+                <option value="toma_inteligente">Toma inteligente</option>
+                <option value="pasarela_central">Pasarela / servidor domótico</option>
+              </select>
+            </label>
+            <label>
+              Dirección / Grupo / Línea bus:
+              <input type="text" id="edit-domotica-direccion" placeholder="Ej. 1.1.12 o Grupo 0/1/4" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Telecomunicaciones / ICT</legend>
+            <label>
+              Servicio ICT / Telecomunicaciones:
+              <select id="edit-telecom-servicio">
+                <option value="ninguno">No aplica</option>
+                <option value="rtv_coaxial">RTV (TDT / SAT coaxial)</option>
+                <option value="fibra_optica_fo">Fibra óptica (FO / PAU)</option>
+                <option value="tba_rj45">TBA / Red datos (RJ45 Cat 6 / 6A)</option>
+                <option value="videoportero_ip">Videoportero / Control de accesos</option>
+                <option value="wifi_poe">Punto de acceso Wi-Fi / PoE</option>
+                <option value="cctv_seguridad">CCTV / Cámara IP PoE</option>
+              </select>
+            </label>
+            <label>
+              Tipo de toma / canalización:
+              <select id="edit-telecom-toma">
+                <option value="ninguna">Ninguna / Equipo activo</option>
+                <option value="BAT_RTV">Toma RTV (BAT coaxial)</option>
+                <option value="BAT_RJ45">Toma usuario RJ45</option>
+                <option value="RO_FO">Roseta óptica (FO)</option>
+                <option value="PAU_RTR">PAU / RTR centralización</option>
+              </select>
+            </label>
+            <label>
+              Número de tomas / bocas:
+              <input type="number" id="edit-telecom-cantidad-tomas" min="0" step="1" value="0" />
+            </label>
+          </fieldset>
+
+          <fieldset id="edit-bloque-usb">
+            <legend>Puertos USB</legend>
+            <label>
+              Configuración USB:
+              <select id="edit-usb-modo">
+                <option value="ninguno">Sin USB</option>
+                <option value="USB-A">USB-A</option>
+                <option value="USB-B">USB-B</option>
+                <option value="USB-C">USB-C</option>
+                <option value="USB-A+C">USB-A + USB-C</option>
+              </select>
+            </label>
+            <label>
+              Potencia salida USB (W):
+              <input type="number" id="edit-usb-potencia-w" min="0" step="1" />
+            </label>
+          </fieldset>
+
+          <fieldset id="edit-bloque-alimentacion-red">
+            <legend>Alimentación 230 V / PoE y enlace RTR</legend>
+            <label>
+              Modo de alimentación:
+              <select id="edit-modo-alimentacion">
+                <option value="230v">230 V (red / toma local)</option>
+                <option value="poe">PoE (desde RTR / switch)</option>
+                <option value="conexion_fija">Conexión fija / bornero</option>
+              </select>
+            </label>
+            <label>
+              <input type="checkbox" id="edit-enlace-ethernet-rtr" />
+              Enlace Ethernet Cat 6 al RTR
+            </label>
+            <label>
+              Metros estimados al RTR:
+              <input type="number" id="edit-metros-rtr" min="0" step="1" />
+            </label>
+          </fieldset>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
           <button type="submit" class="node-btn btn-primary">Guardar cambios</button>
           <button type="button" id="btn-cancelar-edicion" class="node-btn">Cancelar</button>
         </div>
       </form>
-    </section>
+    </aside>
   </main>
 
   <section class="panel tabla-section">
@@ -411,13 +790,12 @@
         <thead>
           <tr>
             <th>Circuito</th>
-            <th>Fases</th>
             <th>Receptores</th>
-            <th>Pot. instalada (W)</th>
-            <th>Pot. calculada (W)</th>
-            <th>Pot. aparente (VA)</th>
-            <th>Int. ref. (A)</th>
-            <th>SPL</th>
+            <th>P. instalada</th>
+            <th>P. calculada (Ks)</th>
+            <th>P. aparente (kVA)</th>
+            <th>Intensidad ref.</th>
+            <th>SPL / Fases</th>
           </tr>
         </thead>
         <tbody id="tbody-circuitos"></tbody>
@@ -426,18 +804,62 @@
   </section>
 
   <section class="panel tabla-section">
+    <h2>Tabla resumen de cargas y circuitos</h2>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Receptor</th>
+            <th>Ubicación</th>
+            <th>Categoría</th>
+            <th>Pn</th>
+            <th>Cant.</th>
+            <th>Ks</th>
+            <th>cos φ</th>
+            <th>P. calc</th>
+            <th>Fases</th>
+            <th>Circuito</th>
+            <th>Detalles (USB/PoE/Domótica/SPL)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-cargas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="modal-documentacion" class="doc-modal-backdrop" hidden>
+    <div class="doc-modal">
+      <div class="doc-modal-header">
+        <h3 id="doc-modal-titulo">Documentación técnica completa del proyecto</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <button type="button" id="btn-descargar-doc-md" class="node-btn btn-primary">Descargar memoria (.md)</button>
+          <button type="button" id="btn-descargar-doc-html" class="node-btn btn-clone">Descargar informe (.html)</button>
+          <button type="button" id="btn-imprimir-doc" class="node-btn">Imprimir / Guardar PDF</button>
+          <button type="button" id="btn-cerrar-doc" class="node-btn btn-danger">Cerrar</button>
+        </div>
+      </div>
+      <div class="doc-modal-body">
+        <div style="font-size:0.82rem;color:var(--muted);">
+          Incluye memoria técnica, cuadro de simultaneidad y fases (L1/L2/L3), desglose por circuitos, evaluación de límites/calibre, análisis dinámico SPL para cargadores VE, inventario ICT/Ethernet y aviso de seguridad/normativa.
+        </div>
+        <pre id="doc-preview-texto" class="doc-preview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel tabla-section">
     <h2>Resumen de Domótica y Automatización</h2>
     <div class="kpi-grid" id="kpi-domotica" style="margin-bottom:0.8rem;"></div>
     <div class="tabla-wrap">
       <table>
         <thead>
           <tr>
-            <th>Dispositivo</th>
+            <th>Dispositivo / Actuador</th>
             <th>Ubicación</th>
-            <th>Protocolo</th>
-            <th>Tipo</th>
-            <th>Dirección</th>
-            <th>Pot. calc.</th>
+            <th>Protocolo / Bus</th>
+            <th>Tipo de mando</th>
+            <th>Dirección / Grupo</th>
+            <th>Potencia calc.</th>
             <th>Circuito</th>
           </tr>
         </thead>
@@ -467,46 +889,8 @@
     </div>
   </section>
 
-  <section class="panel tabla-section">
-    <h2>Tabla resumen de cargas y circuitos</h2>
-    <div class="tabla-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Elemento</th>
-            <th>Tipo / Categoría</th>
-            <th>Ubicación</th>
-            <th>Circuito</th>
-            <th>Fases</th>
-            <th>Cant.</th>
-            <th>Ks</th>
-            <th>cos φ</th>
-            <th>Inst. (W)</th>
-            <th>Calc. (W)</th>
-            <th>Ap. (VA)</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-cargas"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="doc-modal" id="doc-modal" hidden>
-    <div class="doc-modal-header">
-      <h3 id="doc-modal-titulo">Documentación técnica completa del proyecto (REBT)</h3>
-      <div class="toolbar">
-        <button type="button" id="btn-descargar-doc-md" class="node-btn btn-primary">Descargar memoria (.md)</button>
-        <button type="button" id="btn-descargar-doc-html" class="node-btn btn-clone">Descargar informe (.html)</button>
-        <button type="button" id="btn-imprimir-doc" class="node-btn">Imprimir / Guardar PDF</button>
-        <button type="button" id="btn-cerrar-doc" class="node-btn btn-danger">Cerrar</button>
-      </div>
-    </div>
-    <div class="doc-modal-body" id="doc-modal-contenido"></div>
-  </div>
-
   <div class="aviso-seguridad">
-    ⚠️ <strong>AVISO DE SEGURIDAD Y NORMATIVA REBT (RD 842/2002, act. 03/09/2025):</strong> Corta y bloquea la alimentación general antes de intervenir en cuadros, derivaciones, centralizaciones, puesta a tierra, tomas o maquinaria, verifica ausencia de tensión con instrumento homologado y contrasta siempre potencias, electrificación y simultaneidad (ITC-BT-10), equilibrado de fases (L1/L2/L3), calibres (≥ 4.500 A poder de corte en IGA según ITC-BT-17), diferenciales ≤ 30 mA, selectividad, secciones, caídas de tensión, balanceo SPL (ITC-BT-52), documentación/inspección (ITC-BT-04 / ITC-BT-05), habilitación IBTB/IBTE (ITC-BT-03), normas UNE actualizadas (ITC-BT-02, Res. 20/03/2025), ICT, normas de la distribuidora y fichas técnicas de cada equipo.
+    ⚠️ <strong>AVISO DE SEGURIDAD Y NORMATIVA:</strong> Corta y bloquea la alimentación general antes de intervenir en cuadros, derivaciones, centralizaciones, puesta a tierra, tomas o maquinaria, verifica ausencia de tensión con instrumento homologado y contrasta siempre potencias, simultaneidad, equilibrado de fases (L1/L2/L3), calibres, diferenciales de 30 mA, selectividad, secciones, caídas de tensión, balanceo SPL, recarga de vehículo eléctrico, seguridad de máquinas/aperos, separación de Ethernet Cat 6 y pruebas en obra con el <strong>REBT</strong>, <strong>ICT</strong>, las normas de <strong>UFD</strong> y las fichas técnicas de cada equipo.
   </div>
 
   <script defer src="app.js"></script>
