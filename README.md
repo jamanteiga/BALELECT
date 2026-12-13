@@ -1,8 +1,9 @@
 # BALELECT — Paquete completo (Electricidad, Domótica, Telecomunicaciones/ICT y Documentación)
 
-Este archivo `.zip` contiene **BALELECT v5** con módulos completos de cálculo eléctrico, **domótica y automatización**, **telecomunicaciones / ICT** y generación de memoria técnica:
+Este archivo `.zip` contiene **BALELECT v7** con mejoras de limpieza, saneamiento y seguridad en el lado cliente aplicadas sobre el paquete de cálculo eléctrico, **domótica y automatización**, **telecomunicaciones / ICT** y generación de memoria técnica:
 
 - `index.html`: aplicación web unificada con:
+  - **Seguridad y limpieza en cliente:** escapado HTML (`escapeHtml`) al generar informes/impresión, cabecera `Content-Security-Policy` restrictiva, apertura segura de ventanas (`noopener,noreferrer`), límite de tamaño (5 MB) y profundidad al importar JSON, y mensajes de error genéricos sin exponer detalles internos.
   - **Gestión de proyectos:** `+ Nuevo proyecto`, `Duplicar proyecto`, `Renombrar`, `Eliminar proyecto`, `Exportar JSON`, `Exportar todos`, `Cargar JSON` y `Restaurar ejemplo`.
   - **Domótica y automatización:** protocolos/buses (`KNX`, `DALI`, `Zigbee/Thread/Matter`, `Wi-Fi/MQTT`, `Bus propietario`), actuadores (relés, dimmers, persianas, termostatos, sensores, pasarelas), direcciones/grupos de bus y tabla resumen específica.
   - **Telecomunicaciones e ICT:** gestión de `RTR` / `PAU`, fibra óptica (`FO`), `RTV` coaxial, red `TBA` (`RJ45 Cat 6 / 6A`), videoportero `IP`, `CCTV` y puntos de acceso `Wi-Fi PoE`, con cómputo de tomas y longitud al `RTR`.

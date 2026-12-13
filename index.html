@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none';" />
   <title>BALELECT — Motor Eléctrico REBT / ICT</title>
   <style>
     :root {
@@ -349,11 +350,16 @@
       z-index: 50;
     }
 
+    .doc-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
     .doc-modal {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       width: min(960px, 100%);
+      min-height: 220px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -390,6 +396,7 @@
       font-size: 0.78rem;
       line-height: 1.45;
       white-space: pre-wrap;
+      min-height: 140px;
       max-height: 55vh;
       overflow: auto;
     }
@@ -798,6 +805,15 @@
     let ultimaDocumentacionHtml = "";
     let ultimoSlugProyecto = "balelect-proyecto";
 
+    function escapeHtml(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function normalizarKs(valor) {
       const num = Number(valor);
       if (!Number.isFinite(num)) return 1.0;
@@ -820,7 +836,7 @@
       return (texto || "proyecto")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "") || "proyecto";
     }
@@ -1774,18 +1790,19 @@
       const md = mdLines.join("\n");
 
       const filasCircuitosHtml = circuitos.map(
-        (c) => `<tr><td>${c.circuito}</td><td>${c.receptores}</td><td>${c.instaladaKw} kW</td><td>${c.calculadaKw} kW</td><td>${c.aparenteKva} kVA</td><td>${c.intensidadRefA} A</td><td>${c.fasesYSpl}</td></tr>`
+        (c) => `<tr><td>${escapeHtml(c.circuito)}</td><td>${escapeHtml(c.receptores)}</td><td>${escapeHtml(c.instaladaKw)} kW</td><td>${escapeHtml(c.calculadaKw)} kW</td><td>${escapeHtml(c.aparenteKva)} kVA</td><td>${escapeHtml(c.intensidadRefA)} A</td><td>${escapeHtml(c.fasesYSpl)}</td></tr>`
       ).join("");
 
       const filasCargasHtml = cargas.map(
-        (r) => `<tr><td>${r.nombre}</td><td>${r.ubicacion}</td><td>${r.categoria}</td><td>${r.potenciaText}</td><td>${r.cantidadText}</td><td>${r.ksText}</td><td>${r.cosPhiText}</td><td>${r.calcText}</td><td>${r.fases}</td><td>${r.circuito}</td><td>${r.extras}</td></tr>`
+        (r) => `<tr><td>${escapeHtml(r.nombre)}</td><td>${escapeHtml(r.ubicacion)}</td><td>${escapeHtml(r.categoria)}</td><td>${escapeHtml(r.potenciaText)}</td><td>${escapeHtml(r.cantidadText)}</td><td>${escapeHtml(r.ksText)}</td><td>${escapeHtml(r.cosPhiText)}</td><td>${escapeHtml(r.calcText)}</td><td>${escapeHtml(r.fases)}</td><td>${escapeHtml(r.circuito)}</td><td>${escapeHtml(r.extras)}</td></tr>`
       ).join("");
 
       const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Memoria BALELECT — ${proy.nombre || "Proyecto"}</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';" />
+  <title>Memoria BALELECT — ${escapeHtml(proy.nombre || "Proyecto")}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; color: #1f2937; line-height: 1.45; }
     h1, h2 { color: #0f4c81; }
@@ -1797,8 +1814,8 @@
   </style>
 </head>
 <body>
-  <h1>Memoria técnica y cuadro de cargas — ${proy.nombre || "BALELECT"}</h1>
-  <p><strong>Generado:</strong> ${fechaStr} · <strong>Sistema:</strong> ${proy.meta?.sistemaAlimentacion || "trifasico"} (${proy.meta?.tensionCompuestaV || 400} V / ${proy.meta?.tensionSimpleV || 230} V)</p>
+  <h1>Memoria técnica y cuadro de cargas — ${escapeHtml(proy.nombre || "BALELECT")}</h1>
+  <p><strong>Generado:</strong> ${escapeHtml(fechaStr)} · <strong>Sistema:</strong> ${escapeHtml(proy.meta?.sistemaAlimentacion || "trifasico")} (${escapeHtml(proy.meta?.tensionCompuestaV || 400)} V / ${escapeHtml(proy.meta?.tensionSimpleV || 230)} V)</p>
   <div class="box">
     <strong>Resumen global:</strong> Instalada ${(t.instaladaW / 1000).toFixed(2)} kW · Calculada (Ks) ${(t.potenciaEdificioW / 1000).toFixed(2)} kW · Aparente ${(t.potenciaAparenteVa / 1000).toFixed(2)} kVA (cos φ ${t.cosPhiMedio.toFixed(2)}) · Int. ref.: ${t.intensidadLineaA.toFixed(1)} A · ICT: ${t.totalTomasEthernet} RJ45 (${t.totalMetrosEthernetRtr} m RTR).<br/>
     <strong>Fases:</strong> L1 ${(fases.L1 / 1000).toFixed(2)} kW · L2 ${(fases.L2 / 1000).toFixed(2)} kW · L3 ${(fases.L3 / 1000).toFixed(2)} kW · Desequilibrio: ${Math.round(fases.desequilibrioW)} W.<br/>
@@ -1828,14 +1845,35 @@
     }
 
     document.getElementById("btn-generar-documentacion").addEventListener("click", () => {
-      const proy = obtenerProyectoActivo();
-      ultimoSlugProyecto = slugify(proy.nombre);
-      const doc = generarDocumentacionCompleta(proy);
-      ultimaDocumentacionMd = doc.md;
-      ultimaDocumentacionHtml = doc.html;
-      document.getElementById("doc-modal-titulo").textContent = `Documentación técnica — ${proy.nombre || "BALELECT"}`;
-      document.getElementById("doc-preview-texto").textContent = doc.md;
-      document.getElementById("modal-documentacion").hidden = false;
+      const modal = document.getElementById("modal-documentacion");
+      const preview = document.getElementById("doc-preview-texto");
+      const titulo = document.getElementById("doc-modal-titulo");
+      try {
+        const proy = obtenerProyectoActivo();
+        ultimoSlugProyecto = slugify(proy.nombre);
+        const doc = generarDocumentacionCompleta(proy);
+        ultimaDocumentacionMd = doc.md;
+        ultimaDocumentacionHtml = doc.html;
+        titulo.textContent = `Documentación técnica — ${proy.nombre || "BALELECT"}`;
+        preview.textContent = doc.md;
+      } catch (_) {
+        titulo.textContent = "Documentación técnica";
+        preview.textContent = "No se ha podido generar la vista previa completa. Puedes cerrar esta ventana y reintentar.";
+      }
+      modal.hidden = false;
+    });
+
+    document.getElementById("modal-documentacion").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) {
+        e.currentTarget.hidden = true;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("modal-documentacion");
+        if (modal && !modal.hidden) modal.hidden = true;
+      }
     });
 
     document.getElementById("btn-descargar-doc-md").addEventListener("click", () => {
@@ -1850,8 +1888,9 @@
 
     document.getElementById("btn-imprimir-doc").addEventListener("click", () => {
       if (!ultimaDocumentacionHtml) return;
-      const win = window.open("", "_blank");
+      const win = window.open("", "_blank", "noopener,noreferrer");
       if (win) {
+        win.document.open();
         win.document.write(ultimaDocumentacionHtml);
         win.document.close();
         win.focus();
@@ -2490,15 +2529,30 @@
       e.target.value = "";
       if (!file) return;
       try {
-        const datos = JSON.parse(await file.text());
-        const normalizarArbol = (n) => ({
-          ...n,
-          id: n.id || generarIdUnico(n.tipo || "nodo"),
-          meta: n.tipo === "receptor"
-            ? { ...(n.meta || {}), ks: normalizarKs(n.meta?.ks ?? 1.0), cosPhi: normalizarCosPhi(n.meta?.cosPhi ?? 0.95) }
-            : { ...(n.meta || {}) },
-          hijos: Array.isArray(n.hijos) ? n.hijos.map(normalizarArbol) : []
-        });
+        const textoJson = await file.text();
+        if (textoJson.length > 5 * 1024 * 1024) {
+          document.getElementById("estado-json").textContent = "El archivo JSON supera el límite permitido (5 MB).";
+          return;
+        }
+        const datos = JSON.parse(textoJson);
+        const normalizarArbol = (n, profundidad = 0) => {
+          if (!n || typeof n !== "object" || profundidad > 25) return null;
+          const hijosSanos = Array.isArray(n.hijos)
+            ? n.hijos.map((h) => normalizarArbol(h, profundidad + 1)).filter(Boolean)
+            : [];
+          const nombreLimpio = typeof n.nombre === "string" && n.nombre.trim()
+            ? n.nombre.trim().slice(0, 180)
+            : "Elemento sin nombre";
+          return {
+            ...n,
+            id: typeof n.id === "string" && n.id.trim() ? n.id.trim().slice(0, 80) : generarIdUnico(n.tipo || "nodo"),
+            nombre: nombreLimpio,
+            meta: n.tipo === "receptor"
+              ? { ...(n.meta || {}), ks: normalizarKs(n.meta?.ks ?? 1.0), cosPhi: normalizarCosPhi(n.meta?.cosPhi ?? 0.95) }
+              : { ...(n.meta || {}) },
+            hijos: hijosSanos
+          };
+        };
 
         if (datos && Array.isArray(datos.proyectos) && datos.proyectos.length > 0) {
           const validos = datos.proyectos.filter((p) => p && p.tipo && Array.isArray(p.hijos)).map(normalizarArbol);
